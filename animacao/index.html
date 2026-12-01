@@ -127,17 +127,17 @@
       background: radial-gradient(circle at 50% 15%, var(--bg-dark-2) 0%, var(--bg-dark-1) 100%);
       color: var(--text-main);
       min-height: 100vh;
-      padding: 16px;
+      padding: 12px;
       display: flex;
       justify-content: center;
     }
 
     .app-container {
-      max-width: 1280px;
+      max-width: 100%;
       width: 100%;
       display: flex;
       flex-direction: column;
-      gap: 16px;
+      gap: 14px;
     }
 
     /* Top Header */
@@ -236,17 +236,42 @@
       color: var(--amber-accent);
     }
 
-    /* Main Grid */
-    .main-grid {
+    /* Full-Width Stage + Controls Underneath */
+    .stage-flow {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      width: 100%;
+    }
+
+    .controls-grid {
       display: grid;
       grid-template-columns: 1fr;
-      gap: 16px;
+      gap: 14px;
       align-items: start;
     }
 
-    @media (min-width: 960px) {
-      .main-grid {
-        grid-template-columns: minmax(0, 6.5fr) minmax(350px, 5.5fr);
+    @media (min-width: 740px) {
+      .controls-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (min-width: 1120px) {
+      .controls-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .studio-split {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    @media (min-width: 840px) {
+      .studio-split {
+        grid-template-columns: 1fr 1fr;
       }
     }
 
@@ -256,17 +281,21 @@
       -webkit-backdrop-filter: blur(14px);
       border: 1px solid var(--card-border);
       border-radius: var(--radius-lg);
-      padding: 16px;
+      padding: 14px;
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 12px;
+    }
+
+    .stage-card {
+      padding: 10px;
     }
 
     /* Stage */
     .stage-wrap {
       width: 100%;
-      aspect-ratio: 1 / 1;
-      max-height: 580px;
+      aspect-ratio: 16 / 9;
+      max-height: 74vh;
       border-radius: var(--radius-md);
       border: 1px solid var(--card-border);
       display: flex;
@@ -736,11 +765,11 @@
       </div>
     </header>
 
-    <main class="main-grid">
-      <!-- LEFT: STAGE -->
-      <section class="card">
+    <main class="stage-flow">
+      <!-- FULL-WIDTH STAGE -->
+      <section class="card stage-card">
         <div id="stageWrap" class="stage-wrap">
-          <canvas id="stageCanvas" width="1080" height="1080"></canvas>
+          <canvas id="stageCanvas" width="1920" height="1080"></canvas>
           <div id="stageCaption" class="stage-caption">🎵 Dança Musical • #01 Feliz / Padrão</div>
           <div id="recPill" class="rec-pill">
             <span class="rec-dot"></span>
@@ -749,70 +778,77 @@
         </div>
       </section>
 
-      <!-- RIGHT: CONTROLS -->
-      <section class="card">
-        <!-- 10 MOVEMENTS -->
-        <div class="panel-box">
-          <div class="panel-header">
-            <span class="panel-title">Movimentos do FEFO (10)</span>
-            <span id="activeMoveLabel" class="panel-sub" style="color: var(--pink-accent); font-weight: 700;">Dança Musical</span>
-          </div>
-          <div id="movesGrid" class="moves-grid"></div>
-        </div>
-
-        <!-- VISIBLE BPM / SPEED CONTROL -->
-        <div class="panel-box">
-          <div class="panel-header">
-            <span class="panel-title">⚡ Velocidade / Batidas por Minuto (BPM)</span>
-            <span id="txtBpm" style="font-family: monospace; font-weight: 800; color: var(--purple-light);">125 BPM • 1.0×</span>
-          </div>
-          <input type="range" id="slBpm" min="40" max="200" step="1" value="125" oninput="updateBpm(this.value)" class="slider" aria-label="Batidas por minuto (velocidade da animação)">
-          <div class="speed-presets" role="group" aria-label="Atalhos de velocidade">
-            <button type="button" id="spdSlow" class="speed-btn" onclick="setBpm(70)">🐢 Lento (70)</button>
-            <button type="button" id="spdNormal" class="speed-btn active" onclick="setBpm(125)">🎵 Normal (125)</button>
-            <button type="button" id="spdFast" class="speed-btn" onclick="setBpm(165)">⚡ Rápido (165)</button>
+      <!-- CONTROLS UNDERNEATH (3-COLUMN RESPONSIVE GRID) -->
+      <section class="controls-grid">
+        <!-- COL 1: 10 MOVEMENTS -->
+        <div class="card">
+          <div class="panel-box">
+            <div class="panel-header">
+              <span class="panel-title">Movimentos do FEFO (10)</span>
+              <span id="activeMoveLabel" class="panel-sub" style="color: var(--pink-accent); font-weight: 700;">Dança Musical</span>
+            </div>
+            <div id="movesGrid" class="moves-grid"></div>
           </div>
         </div>
 
-        <!-- 5 SCENARIOS (3-LAYER DEPTH) -->
-        <div class="panel-box">
-          <div class="panel-header">
-            <span class="panel-title">🎨 Cenários em 3 Camadas (Profundidade)</span>
-            <span id="activeScenarioLabel" class="panel-sub" style="color: var(--cyan-accent); font-weight: 700;">Palco FEFO</span>
+        <!-- COL 2: 5 SCENARIOS + BPM SPEED -->
+        <div class="card">
+          <div class="panel-box">
+            <div class="panel-header">
+              <span class="panel-title">🎨 Cenários em 3 Camadas (Profundidade)</span>
+              <span id="activeScenarioLabel" class="panel-sub" style="color: var(--cyan-accent); font-weight: 700;">🌳 Parque</span>
+            </div>
+            <div id="scenariosGrid" class="scenarios-grid" role="group" aria-label="Cenários com profundidade em 3 camadas"></div>
           </div>
-          <div id="scenariosGrid" class="scenarios-grid" role="group" aria-label="Cenários com profundidade em 3 camadas"></div>
-        </div>
 
-        <!-- 15 EXPRESSIONS -->
-        <div class="panel-box">
-          <div class="panel-header">
-            <span class="panel-title">Expressões do Visor (15)</span>
-            <span id="activeExprLabel" class="panel-sub" style="color: var(--cyan-accent); font-weight: 700;">01 • Feliz / Padrão</span>
-          </div>
-          <div id="exprGrid" class="expr-grid"></div>
-          <div class="check-row">
-            <label class="check-label">
-              <input type="checkbox" id="chkAutoBlink" checked>
-              <span>Auto-Piscar</span>
-            </label>
-            <label class="check-label">
-              <input type="checkbox" id="chkShadow" checked>
-              <span>Sombra no chão</span>
-            </label>
+          <div class="panel-box">
+            <div class="panel-header">
+              <span class="panel-title">⚡ Velocidade / Batidas por Minuto (BPM)</span>
+              <span id="txtBpm" style="font-family: monospace; font-weight: 800; color: var(--purple-light);">125 BPM • 1.0×</span>
+            </div>
+            <input type="range" id="slBpm" min="40" max="200" step="1" value="125" oninput="updateBpm(this.value)" class="slider" aria-label="Batidas por minuto (velocidade da animação)">
+            <div class="speed-presets" role="group" aria-label="Atalhos de velocidade">
+              <button type="button" id="spdSlow" class="speed-btn" onclick="setBpm(70)">🐢 Lento (70)</button>
+              <button type="button" id="spdNormal" class="speed-btn active" onclick="setBpm(125)">🎵 Normal (125)</button>
+              <button type="button" id="spdFast" class="speed-btn" onclick="setBpm(165)">⚡ Rápido (165)</button>
+            </div>
           </div>
         </div>
 
-        <!-- COLLAPSIBLE STUDIO & EXPORT DRAWER -->
-        <details class="studio-drawer">
-          <summary>
-            <span>🎥 Modo Estúdio / Exportar (.webm, PNG e Áudio)</span>
-            <span class="panel-sub">Abrir / Fechar</span>
-          </summary>
-          <div class="studio-body">
+        <!-- COL 3: 15 EXPRESSIONS -->
+        <div class="card">
+          <div class="panel-box">
+            <div class="panel-header">
+              <span class="panel-title">Expressões do Visor (15)</span>
+              <span id="activeExprLabel" class="panel-sub" style="color: var(--cyan-accent); font-weight: 700;">01 • Feliz / Padrão</span>
+            </div>
+            <div id="exprGrid" class="expr-grid"></div>
+            <div class="check-row">
+              <label class="check-label">
+                <input type="checkbox" id="chkAutoBlink" checked>
+                <span>Auto-Piscar</span>
+              </label>
+              <label class="check-label">
+                <input type="checkbox" id="chkShadow" checked>
+                <span>Sombra no chão</span>
+              </label>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- FULL-WIDTH COLLAPSIBLE STUDIO & EXPORT DRAWER -->
+      <details class="studio-drawer">
+        <summary>
+          <span>🎥 Modo Estúdio / Exportar (.webm, PNG e Áudio)</span>
+          <span class="panel-sub">Abrir / Fechar</span>
+        </summary>
+        <div class="studio-body">
+          <div class="studio-split">
             <!-- AUDIO SYNC -->
-            <div class="panel-box" style="padding: 10px;">
+            <div class="panel-box" style="padding: 12px;">
               <div class="panel-header">
-                <span class="panel-title" style="font-size: 12px;">Música / Lip-Sync (MP3 / WAV)</span>
+                <span class="panel-title" style="font-size: 13px;">Música / Lip-Sync (MP3 / WAV)</span>
                 <span id="audioTime" class="panel-sub" style="font-family: monospace;">00:00 / 00:00</span>
               </div>
               <div class="audio-row">
@@ -846,99 +882,101 @@
             </div>
 
             <!-- EXPORT SETTINGS -->
-            <div class="form-grid">
-              <div class="field">
-                <label for="selBg">Fundo</label>
-                <select id="selBg" onchange="updateBackground(this.value)">
-                  <option value="stage" selected>Palco FEFO (Galáxia)</option>
-                  <option value="parque">🌳 Parque com Árvores</option>
-                  <option value="pracinha">🛝 Pracinha com Brinquedos</option>
-                  <option value="sala_aula">🏫 Sala de Aula</option>
-                  <option value="quarto">🛏️ Quarto Infantil</option>
-                  <option value="via_carros">🚗 Via com Calçada e Carros</option>
-                  <option value="transparent">Transparente (Alpha)</option>
-                  <option value="chroma">Chroma Verde (#00FF00)</option>
-                  <option value="white">Branco (#FFFFFF)</option>
-                </select>
+            <div class="panel-box" style="padding: 12px;">
+              <div class="form-grid">
+                <div class="field">
+                  <label for="selBg">Fundo</label>
+                  <select id="selBg" onchange="updateBackground(this.value)">
+                    <option value="parque" selected>🌳 Parque com Árvores</option>
+                    <option value="pracinha">🛝 Pracinha com Brinquedos</option>
+                    <option value="sala_aula">🏫 Sala de Aula</option>
+                    <option value="quarto">🛏️ Quarto Infantil</option>
+                    <option value="via_carros">🚗 Via com Calçada e Carros</option>
+                    <option value="stage">🌌 Palco FEFO (Galáxia)</option>
+                    <option value="transparent">Transparente (Alpha)</option>
+                    <option value="chroma">Chroma Verde (#00FF00)</option>
+                    <option value="white">Branco (#FFFFFF)</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="selRes">Resolução</label>
+                  <select id="selRes" onchange="updateResolution(this.value)">
+                    <option value="1920x1080" selected>1920×1080 (16:9 Tela Cheia)</option>
+                    <option value="1080x1080">1080×1080 (Quadrado HD)</option>
+                    <option value="1080x1920">1080×1920 (9:16 Reels)</option>
+                    <option value="720x720">720×720 (Leve)</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="selFps">Taxa de Quadros</label>
+                  <select id="selFps">
+                    <option value="30" selected>30 FPS</option>
+                    <option value="24">24 FPS (Desenho)</option>
+                    <option value="60">60 FPS (Suave)</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="selDuration">Duração</label>
+                  <select id="selDuration">
+                    <option value="manual" selected>Livre (manual)</option>
+                    <option value="4">4s (loop)</option>
+                    <option value="8">8s (loop)</option>
+                    <option value="15">15s</option>
+                    <option value="audio">Música inteira</option>
+                  </select>
+                </div>
               </div>
-              <div class="field">
-                <label for="selRes">Resolução</label>
-                <select id="selRes" onchange="updateResolution(this.value)">
-                  <option value="1080x1080" selected>1080×1080 (Quadrado HD)</option>
-                  <option value="1920x1080">1920×1080 (16:9 YouTube)</option>
-                  <option value="1080x1920">1080×1920 (9:16 Reels)</option>
-                  <option value="720x720">720×720 (Leve)</option>
-                </select>
+
+              <label class="check-label">
+                <input type="checkbox" id="chkPivots">
+                <span>Exibir Pivôs do Rig (ocultos na gravação)</span>
+              </label>
+
+              <button id="btnRecord" class="cta-record" type="button" onclick="toggleRecording()">
+                🔴 Gravar Vídeo (.webm)
+              </button>
+              <button class="btn-sm" type="button" onclick="exportPngFrame()" style="width: 100%;">
+                📸 Salvar Frame Atual (.png)
+              </button>
+              <div id="exportStatus" class="export-status">Escolha "Transparente (Alpha)" para exportar vídeo com fundo recortado.</div>
+            </div>
+          </div>
+
+          <!-- NESTED MANUAL JOINTS -->
+          <details class="studio-drawer" style="padding: 10px;">
+            <summary style="min-height: 28px; font-size: 12px;">
+              <span>⚙️ Ajuste Manual das Articulações</span>
+              <span class="panel-sub">Abrir</span>
+            </summary>
+            <div class="studio-body" style="gap: 8px;">
+              <div class="control-row">
+                <span class="panel-sub">Trava em pose personalizada</span>
+                <button type="button" onclick="resetSliders()" style="background:none; border:none; color: var(--purple-light); font-size: 11px; cursor: pointer; text-decoration: underline;">Voltar ao movimento</button>
               </div>
-              <div class="field">
-                <label for="selFps">Taxa de Quadros</label>
-                <select id="selFps">
-                  <option value="30" selected>30 FPS</option>
-                  <option value="24">24 FPS (Desenho)</option>
-                  <option value="60">60 FPS (Suave)</option>
-                </select>
+              <div>
+                <div class="control-row"><span class="panel-sub">Cabeça:</span><span id="txtHead">0°</span></div>
+                <input type="range" id="slHead" min="-30" max="30" value="0" oninput="manualControl('head', this.value)" class="slider">
               </div>
-              <div class="field">
-                <label for="selDuration">Duração</label>
-                <select id="selDuration">
-                  <option value="manual" selected>Livre (manual)</option>
-                  <option value="4">4s (loop)</option>
-                  <option value="8">8s (loop)</option>
-                  <option value="15">15s</option>
-                  <option value="audio">Música inteira</option>
-                </select>
+              <div>
+                <div class="control-row"><span class="panel-sub">Patas Dianteiras:</span><span id="txtLegF">0°</span></div>
+                <input type="range" id="slLegF" min="-35" max="95" value="0" oninput="manualControl('legF', this.value)" class="slider">
+              </div>
+              <div>
+                <div class="control-row"><span class="panel-sub">Patas Traseiras:</span><span id="txtLegR">0°</span></div>
+                <input type="range" id="slLegR" min="-30" max="35" value="0" oninput="manualControl('legR', this.value)" class="slider">
+              </div>
+              <div>
+                <div class="control-row"><span class="panel-sub">Rabo:</span><span id="txtTail">0°</span></div>
+                <input type="range" id="slTail" min="-35" max="35" value="0" oninput="manualControl('tail', this.value)" class="slider">
+              </div>
+              <div>
+                <div class="control-row"><span class="panel-sub">Orelhas:</span><span id="txtEars">0°</span></div>
+                <input type="range" id="slEars" min="-25" max="25" value="0" oninput="manualControl('ears', this.value)" class="slider">
               </div>
             </div>
-
-            <label class="check-label">
-              <input type="checkbox" id="chkPivots">
-              <span>Exibir Pivôs do Rig (ocultos na gravação)</span>
-            </label>
-
-            <button id="btnRecord" class="cta-record" type="button" onclick="toggleRecording()">
-              🔴 Gravar Vídeo (.webm)
-            </button>
-            <button class="btn-sm" type="button" onclick="exportPngFrame()" style="width: 100%;">
-              📸 Salvar Frame Atual (.png)
-            </button>
-            <div id="exportStatus" class="export-status">Escolha "Transparente (Alpha)" para exportar vídeo com fundo recortado.</div>
-
-            <!-- NESTED MANUAL JOINTS -->
-            <details class="studio-drawer" style="padding: 10px;">
-              <summary style="min-height: 28px; font-size: 12px;">
-                <span>⚙️ Ajuste Manual das Articulações</span>
-                <span class="panel-sub">Abrir</span>
-              </summary>
-              <div class="studio-body" style="gap: 8px;">
-                <div class="control-row">
-                  <span class="panel-sub">Trava em pose personalizada</span>
-                  <button type="button" onclick="resetSliders()" style="background:none; border:none; color: var(--purple-light); font-size: 11px; cursor: pointer; text-decoration: underline;">Voltar ao movimento</button>
-                </div>
-                <div>
-                  <div class="control-row"><span class="panel-sub">Cabeça:</span><span id="txtHead">0°</span></div>
-                  <input type="range" id="slHead" min="-30" max="30" value="0" oninput="manualControl('head', this.value)" class="slider">
-                </div>
-                <div>
-                  <div class="control-row"><span class="panel-sub">Patas Dianteiras:</span><span id="txtLegF">0°</span></div>
-                  <input type="range" id="slLegF" min="-35" max="95" value="0" oninput="manualControl('legF', this.value)" class="slider">
-                </div>
-                <div>
-                  <div class="control-row"><span class="panel-sub">Patas Traseiras:</span><span id="txtLegR">0°</span></div>
-                  <input type="range" id="slLegR" min="-30" max="35" value="0" oninput="manualControl('legR', this.value)" class="slider">
-                </div>
-                <div>
-                  <div class="control-row"><span class="panel-sub">Rabo:</span><span id="txtTail">0°</span></div>
-                  <input type="range" id="slTail" min="-35" max="35" value="0" oninput="manualControl('tail', this.value)" class="slider">
-                </div>
-                <div>
-                  <div class="control-row"><span class="panel-sub">Orelhas:</span><span id="txtEars">0°</span></div>
-                  <input type="range" id="slEars" min="-25" max="25" value="0" oninput="manualControl('ears', this.value)" class="slider">
-                </div>
-              </div>
-            </details>
-          </div>
-        </details>
-      </section>
+          </details>
+        </div>
+      </details>
     </main>
   </div>
 
@@ -1003,7 +1041,7 @@
     let bpm = 125;
     let calmMotion = false;
     let isManual = false;
-    let bgMode = 'stage';
+    let bgMode = 'parque';
     let selectedExprId = 1;
     let lipThreshold = 0.18;
 
@@ -1345,14 +1383,23 @@
       return Math.sqrt(sum / audioTimeData.length);
     }
 
-    // Rig Geometry & Canvas Helpers
+    // Rig Geometry & Canvas Helpers (Cat-scale proportions inside 3-layer scenarios)
     function getStageGeometry() {
       const w = canvas.width;
       const h = canvas.height;
-      const side = Math.min(w, h) * 0.94;
+      const isWorld = typeof FefoScenarios !== 'undefined' && FefoScenarios.isScenarioId(bgMode);
+      if (isWorld) {
+        const side = Math.min(w * 0.56, h * 0.48);
+        const groundY = h * 0.88;
+        const ox = (w - side) / 2;
+        const oy = groundY - 0.77 * side;
+        return { w, h, side, ox, oy, groundY };
+      }
+      const side = Math.min(w, h) * 0.86;
       const ox = (w - side) / 2;
       const oy = (h - side) / 2;
-      return { w, h, side, ox, oy };
+      const groundY = oy + 0.77 * side;
+      return { w, h, side, ox, oy, groundY };
     }
 
     function applyBodyTransform(geom, st) {
@@ -1415,9 +1462,9 @@
     function drawGroundShadow(geom, shadowScale) {
       if (!document.getElementById('chkShadow').checked) return;
       const cx = geom.ox + 0.49 * geom.side;
-      const cy = geom.oy + 0.77 * geom.side;
-      const rx = 0.27 * geom.side * shadowScale;
-      const ry = 0.028 * geom.side * Math.max(0.7, shadowScale * 0.9);
+      const cy = geom.groundY || (geom.oy + 0.77 * geom.side);
+      const rx = 0.25 * geom.side * shadowScale;
+      const ry = 0.026 * geom.side * Math.max(0.7, shadowScale * 0.9);
       ctx.save();
       const grad = ctx.createRadialGradient(cx, cy, rx * 0.1, cx, cy, rx);
       grad.addColorStop(0, 'rgba(10, 6, 24, 0.45)');
