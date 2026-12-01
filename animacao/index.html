@@ -13,6 +13,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <script src="scenarios.js"></script>
   <script>
     (function () {
       try {
@@ -627,6 +628,49 @@
       color: #ffffff;
     }
 
+    .scenarios-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 6px;
+    }
+
+    @media (min-width: 520px) {
+      .scenarios-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .scen-btn {
+      min-height: 44px;
+      padding: 6px 10px;
+      border-radius: 10px;
+      border: 1px solid var(--card-border);
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: transform 0.12s ease, background 0.12s ease, border-color 0.12s ease;
+    }
+
+    .scen-btn:hover {
+      border-color: var(--cyan-accent);
+      background: rgba(56, 189, 248, 0.14);
+      transform: translateY(-1px);
+    }
+
+    .scen-btn.active {
+      background: linear-gradient(135deg, #38bdf8, #8b5cf6);
+      border-color: transparent;
+      color: #ffffff;
+      box-shadow: 0 3px 12px rgba(56, 189, 248, 0.35);
+    }
+
     .vu-track {
       width: 100%;
       height: 8px;
@@ -730,6 +774,15 @@
           </div>
         </div>
 
+        <!-- 5 SCENARIOS (3-LAYER DEPTH) -->
+        <div class="panel-box">
+          <div class="panel-header">
+            <span class="panel-title">🎨 Cenários em 3 Camadas (Profundidade)</span>
+            <span id="activeScenarioLabel" class="panel-sub" style="color: var(--cyan-accent); font-weight: 700;">Palco FEFO</span>
+          </div>
+          <div id="scenariosGrid" class="scenarios-grid" role="group" aria-label="Cenários com profundidade em 3 camadas"></div>
+        </div>
+
         <!-- 15 EXPRESSIONS -->
         <div class="panel-box">
           <div class="panel-header">
@@ -798,6 +851,11 @@
                 <label for="selBg">Fundo</label>
                 <select id="selBg" onchange="updateBackground(this.value)">
                   <option value="stage" selected>Palco FEFO (Galáxia)</option>
+                  <option value="parque">🌳 Parque com Árvores</option>
+                  <option value="pracinha">🛝 Pracinha com Brinquedos</option>
+                  <option value="sala_aula">🏫 Sala de Aula</option>
+                  <option value="quarto">🛏️ Quarto Infantil</option>
+                  <option value="via_carros">🚗 Via com Calçada e Carros</option>
                   <option value="transparent">Transparente (Alpha)</option>
                   <option value="chroma">Chroma Verde (#00FF00)</option>
                   <option value="white">Branco (#FFFFFF)</option>
@@ -1043,6 +1101,7 @@
 
     async function loadAllAssets() {
       buildMovesUI();
+      buildScenariosUI();
       PART_KEYS.forEach(key => {
         const img = new Image();
         img.onload = () => {
@@ -1128,12 +1187,50 @@
       document.getElementById('txtLipSens').textContent = `${val}%`;
     }
 
+    function buildScenariosUI() {
+      const grid = document.getElementById('scenariosGrid');
+      if (!grid) return;
+      grid.innerHTML = '';
+      const items = [{ id: 'stage', icon: '🌌', name: 'Palco FEFO' }];
+      if (typeof FefoScenarios !== 'undefined') {
+        items.push(...FefoScenarios.SCENARIOS);
+      }
+      items.forEach(sc => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.id = `scenBtn_${sc.id}`;
+        btn.className = 'scen-btn' + (sc.id === bgMode ? ' active' : '');
+        btn.innerHTML = `<span>${sc.icon}</span><span>${sc.name}</span>`;
+        btn.onclick = () => updateBackground(sc.id);
+        grid.appendChild(btn);
+      });
+    }
+
     function updateBackground(mode) {
       bgMode = mode;
       stageWrap.classList.toggle('checkerboard', mode === 'transparent');
       if (mode === 'chroma') stageWrap.style.backgroundColor = '#00ff00';
       else if (mode === 'white') stageWrap.style.backgroundColor = '#ffffff';
       else stageWrap.style.backgroundColor = '#0b1220';
+
+      const sel = document.getElementById('selBg');
+      if (sel && sel.value !== mode) sel.value = mode;
+
+      const labelMap = {
+        stage: 'Palco FEFO',
+        transparent: 'Transparente (Alpha)',
+        chroma: 'Chroma Verde',
+        white: 'Branco'
+      };
+      if (typeof FefoScenarios !== 'undefined') {
+        FefoScenarios.SCENARIOS.forEach(s => { labelMap[s.id] = `${s.icon} ${s.name}`; });
+      }
+      const lbl = document.getElementById('activeScenarioLabel');
+      if (lbl) lbl.textContent = labelMap[mode] || mode;
+
+      document.querySelectorAll('.scen-btn').forEach(b => {
+        b.classList.toggle('active', b.id === `scenBtn_${mode}`);
+      });
     }
 
     function updateResolution(val) {
@@ -1289,8 +1386,12 @@
       ctx.drawImage(img, geom.ox, geom.oy, geom.side, geom.side);
     }
 
-    function drawBackground(geom) {
+    function drawBackground(geom, scenState) {
       ctx.clearRect(0, 0, geom.w, geom.h);
+      if (typeof FefoScenarios !== 'undefined' && FefoScenarios.isScenarioId(bgMode)) {
+        FefoScenarios.drawBehindFefo(ctx, geom, bgMode, scenState);
+        return;
+      }
       if (bgMode === 'transparent') return;
       if (bgMode === 'chroma') {
         ctx.fillStyle = '#00ff00';
@@ -1571,6 +1672,7 @@
     let lastFrameTime = performance.now();
     let beatPhase = 0;
     let scaledTime = 0;
+    let walkScroll = 0;
     let lastCaptionKey = '';
 
     function render(now) {
@@ -1578,6 +1680,10 @@
       lastFrameTime = now;
       beatPhase += dt * (bpm / 60) * 2 * Math.PI;
       scaledTime += dt * (bpm / 125);
+      if (animMode === 'waddle' && !isManual) {
+        walkScroll += dt * (bpm / 125) * (calmMotion ? 0.35 : 1.0);
+      }
+      const scenState = { scaledTime, walkScroll, calmMotion };
 
       const rms = getAudioRms();
       document.getElementById('vuFill').style.width = `${Math.min(100, rms * 280).toFixed(1)}%`;
@@ -1598,7 +1704,7 @@
       const visorImg = exprImages[activeExprId] || partImages.visor_face;
       const geom = getStageGeometry();
 
-      drawBackground(geom);
+      drawBackground(geom, scenState);
       drawGroundShadow(geom, smoothState.shadowScale);
 
       const drawBodyChild = (key, rot, tx = 0, ty = 0) => {
@@ -1626,6 +1732,10 @@
       drawHeadChild(partImages.cabeca, 'cabeca', 0);                                                        // Z-8
       drawBodyChild('pata_dianteira_esquerda', smoothState.legFLRot, smoothState.txFL, smoothState.tyFL);   // Z-9
       drawHeadChild(partImages.orelha_esquerda, 'orelha_esquerda', smoothState.earLRot);                    // Z-10
+
+      if (typeof FefoScenarios !== 'undefined' && FefoScenarios.isScenarioId(bgMode)) {
+        FefoScenarios.drawInFrontOfFefo(ctx, geom, bgMode, scenState);
+      }
 
       drawPivotMarkers(geom, smoothState);
       requestAnimationFrame(render);
