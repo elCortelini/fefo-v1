@@ -88,5 +88,17 @@
     "arquivo": "15_tonto_espiral.png",
     "nome": "Tonto / Espiral",
     "descricao": "Olhos em espiral nítida e boquinha trêmula com presinha."
+  },
+  {
+    "id": 16,
+    "arquivo": "16_falando_suave.png",
+    "nome": "Falando (Suave)",
+    "descricao": "Boca semi-aberta oval limpa para sincronia labial de fala suave."
+  },
+  {
+    "id": 17,
+    "arquivo": "17_falando_aberto.png",
+    "nome": "Falando (Aberto)",
+    "descricao": "Boca aberta arredondada limpa para sincronia labial de fala forte."
   }
 ]

@@ -8,12 +8,13 @@
     }
   </script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>FEFO • Animação Interativa 2D & Estúdio</title>
-  <meta name="description" content="Brinque com os 10 movimentos e 15 expressões do FEFO em tempo real e exporte animações em vídeo transparente (.webm) ou PNG.">
+  <title>FEFO • Animação Interativa 2D, Cenários & Estúdio</title>
+  <meta name="description" content="Brinque com os 10 movimentos, 17 expressões, 5 cenários em 3 camadas (Dia/Tarde/Noite), rotinas visuais e crie clipes completos do FEFO.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
   <script src="scenarios.js"></script>
+  <script src="effects.js"></script>
   <script>
     (function () {
       try {
@@ -43,84 +44,18 @@
       --radius-sm: 10px;
     }
 
-    html[data-theme="calm"] {
-      --bg-dark-1: #081c15;
-      --bg-dark-2: #1b4332;
-      --bg-card: rgba(27, 67, 50, 0.88);
-      --card-border: rgba(52, 211, 153, 0.35);
-      --purple-light: #34d399;
-    }
-    html[data-theme="sunset"] {
-      --bg-dark-1: #2d112c;
-      --bg-dark-2: #531238;
-      --bg-card: rgba(83, 18, 56, 0.88);
-      --card-border: rgba(251, 146, 60, 0.35);
-      --purple-light: #fb923c;
-    }
-    html[data-theme="ocean"] {
-      --bg-dark-1: #03045e;
-      --bg-dark-2: #0077b6;
-      --bg-card: rgba(0, 119, 182, 0.82);
-      --card-border: rgba(56, 189, 248, 0.42);
-      --purple-light: #38bdf8;
-    }
-    html[data-theme="snow"] {
-      --bg-dark-1: #0f172a;
-      --bg-dark-2: #1e293b;
-      --bg-card: rgba(30, 41, 59, 0.88);
-      --card-border: rgba(226, 232, 240, 0.35);
-      --purple-light: #38bdf8;
-    }
-    html[data-theme="mint"] {
-      --bg-dark-1: #064e3b;
-      --bg-dark-2: #047857;
-      --bg-card: rgba(4, 120, 87, 0.84);
-      --card-border: rgba(110, 231, 183, 0.35);
-      --purple-light: #6ee7b7;
-    }
-    html[data-theme="lavender"] {
-      --bg-dark-1: #2e1065;
-      --bg-dark-2: #4c1d95;
-      --bg-card: rgba(76, 29, 149, 0.84);
-      --card-border: rgba(192, 132, 252, 0.35);
-      --purple-light: #c084fc;
-    }
-    html[data-theme="forest"] {
-      --bg-dark-1: #0d261a;
-      --bg-dark-2: #14452f;
-      --bg-card: rgba(20, 69, 47, 0.86);
-      --card-border: rgba(74, 222, 128, 0.35);
-    }
-    html[data-theme="classic"] {
-      --bg-dark-1: #1f1235;
-      --bg-dark-2: #311a54;
-      --bg-card: rgba(49, 26, 84, 0.88);
-      --card-border: rgba(244, 114, 182, 0.38);
-    }
-    html[data-theme="light"] {
-      --bg-dark-1: #eef2ff;
-      --bg-dark-2: #e0e7ff;
-      --bg-card: rgba(255, 255, 255, 0.92);
-      --panel-bg: rgba(241, 245, 249, 0.95);
-      --card-border: rgba(139, 92, 246, 0.3);
-      --text-main: #0f172a;
-      --text-muted: #475569;
-    }
-    html[data-theme="contrast"] {
-      --bg-dark-1: #000000;
-      --bg-dark-2: #000000;
-      --bg-card: #0a0a0a;
-      --panel-bg: #111111;
-      --card-border: #facc15;
-      --text-main: #ffffff;
-      --text-muted: #fde047;
-    }
+    html[data-theme="calm"] { --bg-dark-1: #081c15; --bg-dark-2: #1b4332; --bg-card: rgba(27, 67, 50, 0.88); --card-border: rgba(52, 211, 153, 0.35); --purple-light: #34d399; }
+    html[data-theme="sunset"] { --bg-dark-1: #2d112c; --bg-dark-2: #531238; --bg-card: rgba(83, 18, 56, 0.88); --card-border: rgba(251, 146, 60, 0.35); --purple-light: #fb923c; }
+    html[data-theme="ocean"] { --bg-dark-1: #03045e; --bg-dark-2: #0077b6; --bg-card: rgba(0, 119, 182, 0.82); --card-border: rgba(56, 189, 248, 0.42); --purple-light: #38bdf8; }
+    html[data-theme="snow"] { --bg-dark-1: #0f172a; --bg-dark-2: #1e293b; --bg-card: rgba(30, 41, 59, 0.88); --card-border: rgba(226, 232, 240, 0.35); --purple-light: #38bdf8; }
+    html[data-theme="mint"] { --bg-dark-1: #064e3b; --bg-dark-2: #047857; --bg-card: rgba(4, 120, 87, 0.84); --card-border: rgba(110, 231, 183, 0.35); --purple-light: #6ee7b7; }
+    html[data-theme="lavender"] { --bg-dark-1: #2e1065; --bg-dark-2: #4c1d95; --bg-card: rgba(76, 29, 149, 0.84); --card-border: rgba(192, 132, 252, 0.35); --purple-light: #c084fc; }
+    html[data-theme="forest"] { --bg-dark-1: #0d261a; --bg-dark-2: #14452f; --bg-card: rgba(20, 69, 47, 0.86); --card-border: rgba(74, 222, 128, 0.35); }
+    html[data-theme="classic"] { --bg-dark-1: #1f1235; --bg-dark-2: #311a54; --bg-card: rgba(49, 26, 84, 0.88); --card-border: rgba(244, 114, 182, 0.38); }
+    html[data-theme="light"] { --bg-dark-1: #eef2ff; --bg-dark-2: #e0e7ff; --bg-card: rgba(255, 255, 255, 0.92); --panel-bg: rgba(241, 245, 249, 0.95); --card-border: rgba(139, 92, 246, 0.3); --text-main: #0f172a; --text-muted: #475569; }
+    html[data-theme="contrast"] { --bg-dark-1: #000000; --bg-dark-2: #000000; --bg-card: #0a0a0a; --panel-bg: #111111; --card-border: #facc15; --text-main: #ffffff; --text-muted: #fde047; }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
       font-family: 'Nunito', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
@@ -147,18 +82,18 @@
       -webkit-backdrop-filter: blur(14px);
       border: 1px solid var(--card-border);
       border-radius: var(--radius-lg);
-      padding: 12px 18px;
+      padding: 10px 16px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
     }
 
-    .brand-left {
+    .brand-left, .brand-right {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 8px;
       flex-wrap: wrap;
     }
 
@@ -166,8 +101,8 @@
       background: rgba(255, 255, 255, 0.1);
       border: 1px solid rgba(255, 255, 255, 0.22);
       color: var(--text-main);
-      min-height: 44px;
-      padding: 8px 16px;
+      min-height: 42px;
+      padding: 6px 14px;
       border-radius: 999px;
       font-weight: 700;
       font-size: 13px;
@@ -175,26 +110,23 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      transition: transform 0.12s ease, background 0.15s ease;
     }
 
-    .btn-back-home:hover {
-      background: rgba(255, 255, 255, 0.18);
-      transform: translateY(-1px);
-    }
+    .btn-back-home:hover { background: rgba(255, 255, 255, 0.18); }
 
     .page-title {
       font-family: 'Comfortaa', 'Nunito', sans-serif;
-      font-size: 18px;
+      font-size: 17px;
       font-weight: 700;
       display: flex;
       align-items: center;
       gap: 8px;
+      flex-wrap: wrap;
     }
 
     .badge-pill {
       font-size: 11px;
-      padding: 4px 10px;
+      padding: 3px 10px;
       border-radius: 999px;
       background: rgba(244, 114, 182, 0.18);
       color: #f9a8d4;
@@ -202,41 +134,39 @@
       font-weight: 700;
     }
 
-    html[data-theme="light"] .badge-pill {
-      color: #9d174d;
-    }
+    html[data-theme="light"] .badge-pill { color: #9d174d; }
 
-    .brand-right {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .calm-btn {
-      min-height: 42px;
-      padding: 6px 14px;
+    .top-toggle {
+      min-height: 40px;
+      padding: 6px 12px;
       border-radius: 999px;
       border: 1px solid var(--card-border);
-      background: rgba(52, 211, 153, 0.14);
+      background: rgba(255, 255, 255, 0.08);
       color: var(--text-main);
+      font-family: inherit;
       font-size: 12px;
       font-weight: 700;
       cursor: pointer;
     }
 
-    .calm-btn.active {
+    .top-toggle.active {
       background: var(--green-accent);
       color: #06281e;
+      border-color: transparent;
+    }
+
+    .top-toggle.fx-active {
+      background: rgba(56, 189, 248, 0.25);
+      border-color: var(--cyan-accent);
     }
 
     .load-badge {
-      font-size: 12px;
+      font-size: 11px;
       font-weight: 700;
       color: var(--amber-accent);
     }
 
-    /* Full-Width Stage + Controls Underneath */
+    /* Full-Width Stage Flow */
     .stage-flow {
       display: flex;
       flex-direction: column;
@@ -252,15 +182,11 @@
     }
 
     @media (min-width: 740px) {
-      .controls-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
+      .controls-grid { grid-template-columns: repeat(2, 1fr); }
     }
 
     @media (min-width: 1120px) {
-      .controls-grid {
-        grid-template-columns: repeat(3, 1fr);
-      }
+      .controls-grid { grid-template-columns: repeat(3, 1fr); }
     }
 
     .studio-split {
@@ -269,10 +195,8 @@
       gap: 14px;
     }
 
-    @media (min-width: 840px) {
-      .studio-split {
-        grid-template-columns: 1fr 1fr;
-      }
+    @media (min-width: 900px) {
+      .studio-split { grid-template-columns: 1fr 1fr; }
     }
 
     .card {
@@ -287,11 +211,8 @@
       gap: 12px;
     }
 
-    .stage-card {
-      padding: 10px;
-    }
+    .stage-card { padding: 10px; }
 
-    /* Stage */
     .stage-wrap {
       width: 100%;
       aspect-ratio: 16 / 9;
@@ -323,7 +244,11 @@
       width: auto;
       height: auto;
       display: block;
+      cursor: grab;
+      touch-action: pan-y;
     }
+
+    #stageCanvas:active { cursor: grabbing; }
 
     .stage-caption {
       position: absolute;
@@ -336,6 +261,20 @@
       border-radius: 999px;
       font-size: 12px;
       font-weight: 700;
+      pointer-events: none;
+    }
+
+    .stage-hint {
+      position: absolute;
+      bottom: 12px;
+      right: 12px;
+      background: rgba(15, 23, 42, 0.68);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #cbd5e1;
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
       pointer-events: none;
     }
 
@@ -366,17 +305,13 @@
       animation: blink 0.8s infinite;
     }
 
-    @keyframes blink {
-      0%, 100% { opacity: 1; }
-      50% { opacity: 0.3; }
-    }
+    @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
 
-    /* Section boxes */
     .panel-box {
       background: var(--panel-bg);
       border: 1px solid var(--card-border);
       border-radius: var(--radius-md);
-      padding: 14px;
+      padding: 13px;
       display: flex;
       flex-direction: column;
       gap: 10px;
@@ -396,27 +331,17 @@
       font-weight: 700;
     }
 
-    .panel-sub {
-      font-size: 12px;
-      color: var(--text-muted);
-    }
+    .panel-sub { font-size: 12px; color: var(--text-muted); }
 
-    /* 10 Movement Buttons Grid (Fitts: >= 48px height) */
     .moves-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       gap: 8px;
     }
 
-    @media (min-width: 520px) {
-      .moves-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-    }
-
     .move-btn {
       min-height: 48px;
-      padding: 8px 12px;
+      padding: 8px 10px;
       border-radius: 12px;
       border: 1px solid var(--card-border);
       background: rgba(255, 255, 255, 0.05);
@@ -427,34 +352,77 @@
       cursor: pointer;
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 7px;
       text-align: left;
-      transition: transform 0.12s ease, background 0.15s ease, border-color 0.15s ease;
+      transition: transform 0.12s ease, background 0.15s ease;
     }
 
-    .move-btn:hover {
-      background: rgba(139, 92, 246, 0.18);
-      border-color: var(--purple-light);
-      transform: translateY(-1px);
+    .move-btn:hover { background: rgba(139, 92, 246, 0.18); border-color: var(--purple-light); transform: translateY(-1px); }
+    .move-btn.active { background: linear-gradient(135deg, #8b5cf6, #ec4899); border-color: transparent; color: #fff; box-shadow: 0 4px 14px rgba(139, 92, 246, 0.38); }
+    .move-icon { font-size: 18px; line-height: 1; flex-shrink: 0; }
+
+    .inline-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
     }
 
-    .move-btn.active {
-      background: linear-gradient(135deg, #8b5cf6, #ec4899);
-      border-color: transparent;
-      color: #ffffff;
-      box-shadow: 0 4px 14px rgba(139, 92, 246, 0.38);
+    .scenarios-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 6px;
     }
 
-    .move-icon {
-      font-size: 18px;
-      line-height: 1;
-      flex-shrink: 0;
+    @media (min-width: 520px) {
+      .scenarios-grid { grid-template-columns: repeat(3, 1fr); }
     }
 
-    /* 15 Expressions Grid */
+    .scen-btn {
+      min-height: 44px;
+      padding: 6px 8px;
+      border-radius: 10px;
+      border: 1px solid var(--card-border);
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+    }
+
+    .scen-btn:hover { border-color: var(--cyan-accent); background: rgba(56, 189, 248, 0.14); }
+    .scen-btn.active { background: linear-gradient(135deg, #38bdf8, #8b5cf6); border-color: transparent; color: #fff; }
+
+    .speed-presets, .time-presets {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+
+    .speed-btn, .time-btn {
+      min-height: 38px;
+      padding: 6px 8px;
+      border-radius: 8px;
+      border: 1px solid var(--card-border);
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .speed-btn.active { background: var(--purple-main); border-color: transparent; color: #fff; }
+    .time-btn.active { background: linear-gradient(135deg, #f59e0b, #ec4899); border-color: transparent; color: #fff; }
+
     .expr-grid {
       display: grid;
-      grid-template-columns: repeat(5, 1fr);
+      grid-template-columns: repeat(6, 1fr);
       gap: 6px;
     }
 
@@ -469,64 +437,54 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      transition: transform 0.12s ease, border-color 0.12s ease;
     }
 
-    .expr-btn:hover {
-      border-color: var(--purple-light);
-      transform: translateY(-1px);
-    }
-
-    .expr-btn.active {
-      border-color: var(--cyan-accent);
-      box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.35);
-    }
-
-    .expr-btn img {
-      width: 145%;
-      height: 145%;
-      object-fit: cover;
-      object-position: 33% 38%;
-      pointer-events: none;
-    }
+    .expr-btn:hover { border-color: var(--purple-light); }
+    .expr-btn.active { border-color: var(--cyan-accent); box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.35); }
+    .expr-btn img { width: 145%; height: 145%; object-fit: cover; object-position: 33% 38%; pointer-events: none; }
 
     .expr-num {
       position: absolute;
-      top: 3px;
-      left: 4px;
-      font-size: 10px;
+      top: 2px;
+      left: 3px;
+      font-size: 9px;
       font-weight: 800;
       color: #f8fafc;
       background: rgba(15, 23, 42, 0.8);
       padding: 1px 4px;
       border-radius: 4px;
-      line-height: 1.1;
     }
 
-    .check-row {
+    .routines-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 8px;
+    }
+
+    .routine-btn {
+      min-height: 48px;
+      padding: 8px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--card-border);
+      background: rgba(52, 211, 153, 0.1);
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
       display: flex;
-      flex-wrap: wrap;
-      gap: 14px;
       align-items: center;
+      gap: 8px;
+      text-align: left;
     }
 
-    .check-label {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 12px;
-      font-weight: 600;
-      cursor: pointer;
-    }
+    .routine-btn:hover { border-color: var(--green-accent); background: rgba(52, 211, 153, 0.2); }
+    .routine-btn.active { background: linear-gradient(135deg, #10b981, #06b6d4); border-color: transparent; color: #fff; }
 
-    .check-label input {
-      accent-color: var(--purple-main);
-      width: 16px;
-      height: 16px;
-      cursor: pointer;
-    }
+    .check-row { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
+    .check-label { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; cursor: pointer; }
+    .check-label input { accent-color: var(--purple-main); width: 16px; height: 16px; cursor: pointer; }
 
-    /* Collapsible Studio Drawer */
     details.studio-drawer {
       background: var(--panel-bg);
       border: 1px solid var(--card-border);
@@ -542,7 +500,7 @@
       justify-content: space-between;
       align-items: center;
       font-family: 'Comfortaa', 'Nunito', sans-serif;
-      font-size: 13px;
+      font-size: 14px;
       font-weight: 700;
       gap: 8px;
     }
@@ -555,28 +513,14 @@
       border-top: 1px solid var(--card-border);
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 14px;
     }
 
-    .form-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-    }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .field { display: flex; flex-direction: column; gap: 4px; }
+    .field label { font-size: 11px; font-weight: 700; color: var(--text-muted); }
 
-    .field {
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
-
-    .field label {
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--text-muted);
-    }
-
-    select {
+    select, input[type="number"] {
       width: 100%;
       min-height: 40px;
       background: rgba(15, 23, 42, 0.85);
@@ -585,28 +529,11 @@
       border-radius: 8px;
       padding: 6px 10px;
       font-size: 12px;
-      cursor: pointer;
     }
 
-    .slider {
-      width: 100%;
-      accent-color: var(--purple-main);
-      cursor: pointer;
-    }
-
-    .control-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 12px;
-      gap: 8px;
-    }
-
-    .audio-row {
-      display: flex;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
+    .slider { width: 100%; accent-color: var(--purple-main); cursor: pointer; }
+    .control-row { display: flex; justify-content: space-between; align-items: center; font-size: 12px; gap: 8px; }
+    .audio-row, .voice-chips { display: flex; gap: 6px; flex-wrap: wrap; }
 
     .btn-sm {
       min-height: 40px;
@@ -615,6 +542,7 @@
       border: 1px solid var(--card-border);
       background: rgba(255, 255, 255, 0.08);
       color: var(--text-main);
+      font-family: inherit;
       font-size: 12px;
       font-weight: 700;
       cursor: pointer;
@@ -624,95 +552,36 @@
       gap: 5px;
     }
 
+    .btn-sm:hover:not(:disabled) { border-color: var(--purple-light); }
     .btn-sm:disabled { opacity: 0.45; cursor: not-allowed; }
 
-    .speed-presets {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
+    .vu-track { width: 100%; height: 8px; background: rgba(15, 23, 42, 0.65); border-radius: 999px; overflow: hidden; border: 1px solid var(--card-border); }
+    .vu-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #34d399, #38bdf8, #f59e0b); }
+
+    /* Timeline / Roteiro */
+    .timeline-list {
+      display: flex;
+      flex-direction: column;
       gap: 6px;
+      max-height: 220px;
+      overflow-y: auto;
     }
 
-    .speed-btn {
-      min-height: 36px;
-      padding: 6px 8px;
-      border-radius: 8px;
-      border: 1px solid var(--card-border);
-      background: rgba(255, 255, 255, 0.06);
-      color: var(--text-main);
-      font-family: inherit;
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
-      transition: background 0.12s ease, border-color 0.12s ease;
-    }
-
-    .speed-btn:hover {
-      border-color: var(--purple-light);
-      background: rgba(139, 92, 246, 0.18);
-    }
-
-    .speed-btn.active {
-      background: var(--purple-main);
-      border-color: transparent;
-      color: #ffffff;
-    }
-
-    .scenarios-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 6px;
-    }
-
-    @media (min-width: 520px) {
-      .scenarios-grid {
-        grid-template-columns: repeat(3, 1fr);
-      }
-    }
-
-    .scen-btn {
-      min-height: 44px;
-      padding: 6px 10px;
-      border-radius: 10px;
-      border: 1px solid var(--card-border);
-      background: rgba(255, 255, 255, 0.06);
-      color: var(--text-main);
-      font-family: inherit;
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
+    .timeline-item {
       display: flex;
       align-items: center;
-      justify-content: center;
-      gap: 6px;
-      transition: transform 0.12s ease, background 0.12s ease, border-color 0.12s ease;
-    }
-
-    .scen-btn:hover {
-      border-color: var(--cyan-accent);
-      background: rgba(56, 189, 248, 0.14);
-      transform: translateY(-1px);
-    }
-
-    .scen-btn.active {
-      background: linear-gradient(135deg, #38bdf8, #8b5cf6);
-      border-color: transparent;
-      color: #ffffff;
-      box-shadow: 0 3px 12px rgba(56, 189, 248, 0.35);
-    }
-
-    .vu-track {
-      width: 100%;
-      height: 8px;
-      background: rgba(15, 23, 42, 0.65);
-      border-radius: 999px;
-      overflow: hidden;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.05);
       border: 1px solid var(--card-border);
+      font-size: 12px;
     }
 
-    .vu-fill {
-      height: 100%;
-      width: 0%;
-      background: linear-gradient(90deg, #34d399, #38bdf8, #f59e0b);
+    .timeline-item.playing {
+      border-color: var(--green-accent);
+      background: rgba(52, 211, 153, 0.16);
     }
 
     .cta-record {
@@ -722,6 +591,7 @@
       border-radius: 12px;
       background: linear-gradient(135deg, #ef4444, #dc2626);
       color: #ffffff;
+      font-family: inherit;
       font-size: 14px;
       font-weight: 800;
       cursor: pointer;
@@ -732,15 +602,8 @@
       box-shadow: 0 4px 16px rgba(239, 68, 68, 0.35);
     }
 
-    .cta-record.recording {
-      background: linear-gradient(135deg, #f59e0b, #d97706);
-    }
-
-    .export-status {
-      font-size: 11px;
-      color: var(--text-muted);
-      line-height: 1.4;
-    }
+    .cta-record.recording { background: linear-gradient(135deg, #f59e0b, #d97706); }
+    .export-status { font-size: 11px; color: var(--text-muted); line-height: 1.4; }
 
     select:focus-visible, button:focus-visible, input:focus-visible, a:focus-visible {
       outline: 2px solid var(--cyan-accent);
@@ -755,12 +618,15 @@
         <a href="../index.html" class="btn-back-home">← Voltar ao Site</a>
         <div class="page-title">
           <span>🎬 Animação FEFO</span>
-          <span class="badge-pill">10 Movimentos • 15 Expressões</span>
+          <span class="badge-pill">10 Movimentos • 17 Expressões • 5 Cenários</span>
         </div>
       </div>
 
       <div class="brand-right">
-        <button id="btnCalmMode" class="calm-btn" type="button" onclick="toggleCalmMotion()">🍃 Movimento Suave</button>
+        <button id="btnFullscreen" class="top-toggle" type="button" onclick="toggleFullscreen()">⛶ Tela Cheia</button>
+        <button id="btnSound" class="top-toggle" type="button" onclick="toggleSound()">🔇 Som</button>
+        <button id="btnEffects" class="top-toggle fx-active" type="button" onclick="toggleEffects()">✨ Efeitos</button>
+        <button id="btnCalmMode" class="top-toggle" type="button" onclick="toggleCalmMotion()">🍃 Movimento Suave</button>
         <span id="loadStatus" class="load-badge">Carregando peças...</span>
       </div>
     </header>
@@ -771,6 +637,7 @@
         <div id="stageWrap" class="stage-wrap">
           <canvas id="stageCanvas" width="1920" height="1080"></canvas>
           <div id="stageCaption" class="stage-caption">🎵 Dança Musical • #01 Feliz / Padrão</div>
+          <div class="stage-hint">👆 Toque no FEFO para carinho ou arraste para os lados</div>
           <div id="recPill" class="rec-pill">
             <span class="rec-dot"></span>
             <span id="recTimer">REC 00:00</span>
@@ -778,9 +645,9 @@
         </div>
       </section>
 
-      <!-- CONTROLS UNDERNEATH (3-COLUMN RESPONSIVE GRID) -->
+      <!-- CONTROLS UNDERNEATH (3-COLUMN GRID) -->
       <section class="controls-grid">
-        <!-- COL 1: 10 MOVEMENTS -->
+        <!-- COL 1: 10 MOVEMENTS + FLIP/SIZE/POSITION -->
         <div class="card">
           <div class="panel-box">
             <div class="panel-header">
@@ -789,24 +656,41 @@
             </div>
             <div id="movesGrid" class="moves-grid"></div>
           </div>
+
+          <div class="panel-box">
+            <div class="panel-header">
+              <span class="panel-title">Posição & Tamanho no Palco</span>
+              <span id="txtScale" class="panel-sub" style="font-weight: 700;">1.00×</span>
+            </div>
+            <div class="inline-actions">
+              <button id="btnFlip" class="btn-sm" type="button" onclick="toggleFacing()" style="flex: 1;">↔️ Virar Lado (⬅️)</button>
+              <button class="btn-sm" type="button" onclick="resetPosition()">🎯 Centralizar</button>
+            </div>
+            <input type="range" id="slScale" min="70" max="135" value="100" oninput="updateScaleMult(this.value)" class="slider" aria-label="Tamanho do FEFO no cenário">
+          </div>
         </div>
 
-        <!-- COL 2: 5 SCENARIOS + BPM SPEED -->
+        <!-- COL 2: 5 SCENARIOS + TIME OF DAY + BPM SPEED -->
         <div class="card">
           <div class="panel-box">
             <div class="panel-header">
-              <span class="panel-title">🎨 Cenários em 3 Camadas (Profundidade)</span>
+              <span class="panel-title">🎨 Cenários em 3 Camadas</span>
               <span id="activeScenarioLabel" class="panel-sub" style="color: var(--cyan-accent); font-weight: 700;">🌳 Parque</span>
             </div>
-            <div id="scenariosGrid" class="scenarios-grid" role="group" aria-label="Cenários com profundidade em 3 camadas"></div>
+            <div id="scenariosGrid" class="scenarios-grid" role="group" aria-label="Cenários com profundidade"></div>
+            <div class="time-presets" role="group" aria-label="Horário do cenário">
+              <button type="button" id="tod_dia" class="time-btn active" onclick="setTimeOfDay('dia')">☀️ Dia</button>
+              <button type="button" id="tod_tarde" class="time-btn" onclick="setTimeOfDay('tarde')">🌅 Tarde</button>
+              <button type="button" id="tod_noite" class="time-btn" onclick="setTimeOfDay('noite')">🌙 Noite</button>
+            </div>
           </div>
 
           <div class="panel-box">
             <div class="panel-header">
-              <span class="panel-title">⚡ Velocidade / Batidas por Minuto (BPM)</span>
+              <span class="panel-title">⚡ Velocidade / BPM</span>
               <span id="txtBpm" style="font-family: monospace; font-weight: 800; color: var(--purple-light);">125 BPM • 1.0×</span>
             </div>
-            <input type="range" id="slBpm" min="40" max="200" step="1" value="125" oninput="updateBpm(this.value)" class="slider" aria-label="Batidas por minuto (velocidade da animação)">
+            <input type="range" id="slBpm" min="40" max="200" step="1" value="125" oninput="updateBpm(this.value)" class="slider" aria-label="Batidas por minuto">
             <div class="speed-presets" role="group" aria-label="Atalhos de velocidade">
               <button type="button" id="spdSlow" class="speed-btn" onclick="setBpm(70)">🐢 Lento (70)</button>
               <button type="button" id="spdNormal" class="speed-btn active" onclick="setBpm(125)">🎵 Normal (125)</button>
@@ -815,11 +699,11 @@
           </div>
         </div>
 
-        <!-- COL 3: 15 EXPRESSIONS -->
+        <!-- COL 3: 17 EXPRESSIONS -->
         <div class="card">
           <div class="panel-box">
             <div class="panel-header">
-              <span class="panel-title">Expressões do Visor (15)</span>
+              <span class="panel-title">Expressões do Visor (17)</span>
               <span id="activeExprLabel" class="panel-sub" style="color: var(--cyan-accent); font-weight: 700;">01 • Feliz / Padrão</span>
             </div>
             <div id="exprGrid" class="expr-grid"></div>
@@ -837,51 +721,67 @@
         </div>
       </section>
 
-      <!-- FULL-WIDTH COLLAPSIBLE STUDIO & EXPORT DRAWER -->
+      <!-- SUGGESTION 4: PEDAGOGICAL VISUAL ROUTINES (TEA) -->
+      <section class="card">
+        <div class="panel-header">
+          <div>
+            <span class="panel-title">🧩 Rotinas Visuais & Histórias Sociais (TEA)</span>
+            <span class="panel-sub" style="margin-left: 8px;">Atalhos lúdicos prontos para crianças</span>
+          </div>
+          <label class="check-label">
+            <input type="checkbox" id="chkRoutineCaption" checked>
+            <span>💬 Mostrar Legenda na Cena</span>
+          </label>
+        </div>
+        <div id="routinesRow" class="routines-row"></div>
+      </section>
+
+      <!-- FULL-WIDTH COLLAPSIBLE STUDIO, VOICES, TIMELINE & EXPORT -->
       <details class="studio-drawer">
         <summary>
-          <span>🎥 Modo Estúdio / Exportar (.webm, PNG e Áudio)</span>
+          <span>🎥 Modo Estúdio / Roteiro de Clipes / Vozes do FEFO / Exportar Vídeo</span>
           <span class="panel-sub">Abrir / Fechar</span>
         </summary>
         <div class="studio-body">
           <div class="studio-split">
-            <!-- AUDIO SYNC -->
+            <!-- LEFT: VOICES & AUDIO SYNC -->
             <div class="panel-box" style="padding: 12px;">
               <div class="panel-header">
-                <span class="panel-title" style="font-size: 13px;">Música / Lip-Sync (MP3 / WAV)</span>
+                <span class="panel-title" style="font-size: 13px;">🔊 Vozes Reais do FEFO & Áudio</span>
                 <span id="audioTime" class="panel-sub" style="font-family: monospace;">00:00 / 00:00</span>
               </div>
+              <div class="voice-chips" id="voiceChips"></div>
               <div class="audio-row">
                 <label class="btn-sm" style="flex: 1;">
-                  📂 Escolher Áudio
+                  📂 Carregar MP3/WAV próprio
                   <input id="audioFileInput" type="file" accept="audio/*" hidden>
                 </label>
                 <button id="btnAudioPlay" class="btn-sm" type="button" disabled onclick="toggleAudioPlay()">▶ Tocar</button>
                 <button id="btnAudioRestart" class="btn-sm" type="button" disabled onclick="restartAudio()">⏮</button>
               </div>
-              <div id="audioFileName" class="panel-sub">Sem áudio carregado.</div>
+              <div id="audioFileName" class="panel-sub">Selecione uma voz do FEFO acima ou carregue sua música.</div>
               <input id="audioScrub" type="range" min="0" max="100" value="0" step="0.1" class="slider" disabled>
               <div class="vu-track"><div id="vuFill" class="vu-fill"></div></div>
               <div class="check-row">
                 <label class="check-label">
-                  <input type="checkbox" id="chkLipSync">
-                  <span>Lip-Sync automático</span>
+                  <input type="checkbox" id="chkLipSync" checked>
+                  <span>Lip-Sync (3 fases de boca)</span>
                 </label>
                 <label class="check-label">
                   <input type="checkbox" id="chkSyncAudioRec" checked>
-                  <span>Sincronizar música ao gravar</span>
+                  <span>Sincronizar áudio ao gravar</span>
                 </label>
               </div>
               <div>
                 <div class="control-row">
                   <span class="panel-sub">Sensibilidade Lip-Sync:</span>
-                  <span id="txtLipSens" style="color: var(--cyan-accent); font-weight: 700;">18%</span>
+                  <span id="txtLipSens" style="color: var(--cyan-accent); font-weight: 700;">16%</span>
                 </div>
-                <input type="range" id="slLipSens" min="5" max="60" value="18" oninput="updateLipSens(this.value)" class="slider">
+                <input type="range" id="slLipSens" min="5" max="60" value="16" oninput="updateLipSens(this.value)" class="slider">
               </div>
             </div>
 
-            <!-- EXPORT SETTINGS -->
+            <!-- RIGHT: EXPORT SETTINGS -->
             <div class="panel-box" style="padding: 12px;">
               <div class="form-grid">
                 <div class="field">
@@ -899,6 +799,13 @@
                   </select>
                 </div>
                 <div class="field">
+                  <label for="selFormat">Formato do Vídeo</label>
+                  <select id="selFormat">
+                    <option value="webm" selected>WebM VP9 (Transparência Alpha)</option>
+                    <option value="mp4">MP4 H.264 (WhatsApp / CapCut)</option>
+                  </select>
+                </div>
+                <div class="field">
                   <label for="selRes">Resolução</label>
                   <select id="selRes" onchange="updateResolution(this.value)">
                     <option value="1920x1080" selected>1920×1080 (16:9 Tela Cheia)</option>
@@ -908,22 +815,21 @@
                   </select>
                 </div>
                 <div class="field">
-                  <label for="selFps">Taxa de Quadros</label>
-                  <select id="selFps">
-                    <option value="30" selected>30 FPS</option>
-                    <option value="24">24 FPS (Desenho)</option>
-                    <option value="60">60 FPS (Suave)</option>
-                  </select>
-                </div>
-                <div class="field">
-                  <label for="selDuration">Duração</label>
-                  <select id="selDuration">
-                    <option value="manual" selected>Livre (manual)</option>
-                    <option value="4">4s (loop)</option>
-                    <option value="8">8s (loop)</option>
-                    <option value="15">15s</option>
-                    <option value="audio">Música inteira</option>
-                  </select>
+                  <label for="selFps">Taxa de Quadros & Duração</label>
+                  <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 6px;">
+                    <select id="selFps" aria-label="FPS">
+                      <option value="30" selected>30 FPS</option>
+                      <option value="24">24 FPS</option>
+                      <option value="60">60 FPS</option>
+                    </select>
+                    <select id="selDuration" aria-label="Duração">
+                      <option value="manual" selected>Livre</option>
+                      <option value="4">4s loop</option>
+                      <option value="8">8s loop</option>
+                      <option value="15">15s</option>
+                      <option value="audio">Áudio</option>
+                    </select>
+                  </div>
                 </div>
               </div>
 
@@ -933,12 +839,36 @@
               </label>
 
               <button id="btnRecord" class="cta-record" type="button" onclick="toggleRecording()">
-                🔴 Gravar Vídeo (.webm)
+                🔴 Gravar Vídeo
               </button>
               <button class="btn-sm" type="button" onclick="exportPngFrame()" style="width: 100%;">
                 📸 Salvar Frame Atual (.png)
               </button>
-              <div id="exportStatus" class="export-status">Escolha "Transparente (Alpha)" para exportar vídeo com fundo recortado.</div>
+              <div id="exportStatus" class="export-status">Dica: MP4 funciona direto nos navegadores modernos; caso indisponível, exporta em WebM automaticamente.</div>
+            </div>
+          </div>
+
+          <!-- SUGGESTION 1: SCENE TIMELINE / ROTEIRO -->
+          <div class="panel-box" style="padding: 12px;">
+            <div class="panel-header">
+              <div>
+                <span class="panel-title" style="font-size: 13px;">🎬 Roteiro / Sequência de Cenas (Criar Clipes)</span>
+                <span id="timelineTotal" class="panel-sub" style="margin-left: 8px;">0 cenas • 0s</span>
+              </div>
+              <div class="inline-actions">
+                <label class="panel-sub" for="txtSceneDur">Duração (s):</label>
+                <input id="txtSceneDur" type="number" min="1" max="60" value="4" style="width: 68px; min-height: 36px;">
+                <button class="btn-sm" type="button" onclick="addCurrentToTimeline()">+ Adicionar Cena Atual</button>
+                <button class="btn-sm" type="button" onclick="loadExampleTimeline()">✨ Roteiro Exemplo</button>
+                <button class="btn-sm" type="button" onclick="clearTimeline()">🗑 Limpar</button>
+              </div>
+            </div>
+            <div id="timelineList" class="timeline-list">
+              <div class="panel-sub">Monte a sequência acima ou clique em "✨ Roteiro Exemplo" para testar.</div>
+            </div>
+            <div class="inline-actions">
+              <button id="btnPlayTimeline" class="btn-sm" type="button" onclick="toggleTimelinePlayback()" style="flex: 1;">▶ Reproduzir Roteiro</button>
+              <button id="btnRecordTimeline" class="btn-sm" type="button" onclick="recordFullTimeline()" style="flex: 1; background: rgba(239,68,68,0.24); border-color: rgba(239,68,68,0.5);">🎬 Gravar Clipe Completo do Roteiro</button>
             </div>
           </div>
 
@@ -953,26 +883,11 @@
                 <span class="panel-sub">Trava em pose personalizada</span>
                 <button type="button" onclick="resetSliders()" style="background:none; border:none; color: var(--purple-light); font-size: 11px; cursor: pointer; text-decoration: underline;">Voltar ao movimento</button>
               </div>
-              <div>
-                <div class="control-row"><span class="panel-sub">Cabeça:</span><span id="txtHead">0°</span></div>
-                <input type="range" id="slHead" min="-30" max="30" value="0" oninput="manualControl('head', this.value)" class="slider">
-              </div>
-              <div>
-                <div class="control-row"><span class="panel-sub">Patas Dianteiras:</span><span id="txtLegF">0°</span></div>
-                <input type="range" id="slLegF" min="-35" max="95" value="0" oninput="manualControl('legF', this.value)" class="slider">
-              </div>
-              <div>
-                <div class="control-row"><span class="panel-sub">Patas Traseiras:</span><span id="txtLegR">0°</span></div>
-                <input type="range" id="slLegR" min="-30" max="35" value="0" oninput="manualControl('legR', this.value)" class="slider">
-              </div>
-              <div>
-                <div class="control-row"><span class="panel-sub">Rabo:</span><span id="txtTail">0°</span></div>
-                <input type="range" id="slTail" min="-35" max="35" value="0" oninput="manualControl('tail', this.value)" class="slider">
-              </div>
-              <div>
-                <div class="control-row"><span class="panel-sub">Orelhas:</span><span id="txtEars">0°</span></div>
-                <input type="range" id="slEars" min="-25" max="25" value="0" oninput="manualControl('ears', this.value)" class="slider">
-              </div>
+              <div><div class="control-row"><span class="panel-sub">Cabeça:</span><span id="txtHead">0°</span></div><input type="range" id="slHead" min="-30" max="30" value="0" oninput="manualControl('head', this.value)" class="slider"></div>
+              <div><div class="control-row"><span class="panel-sub">Patas Dianteiras:</span><span id="txtLegF">0°</span></div><input type="range" id="slLegF" min="-35" max="95" value="0" oninput="manualControl('legF', this.value)" class="slider"></div>
+              <div><div class="control-row"><span class="panel-sub">Patas Traseiras:</span><span id="txtLegR">0°</span></div><input type="range" id="slLegR" min="-30" max="35" value="0" oninput="manualControl('legR', this.value)" class="slider"></div>
+              <div><div class="control-row"><span class="panel-sub">Rabo:</span><span id="txtTail">0°</span></div><input type="range" id="slTail" min="-35" max="35" value="0" oninput="manualControl('tail', this.value)" class="slider"></div>
+              <div><div class="control-row"><span class="panel-sub">Orelhas:</span><span id="txtEars">0°</span></div><input type="range" id="slEars" min="-25" max="25" value="0" oninput="manualControl('ears', this.value)" class="slider"></div>
             </div>
           </details>
         </div>
@@ -981,7 +896,6 @@
   </div>
 
   <script>
-    // Pivots from official pivos.csv (3840x3840 master normalized)
     const PIVOTS = {
       pata_dianteira_direita:  { x: 1074 / 3840, y: 2450 / 3840, color: '#ef4444' },
       pata_traseira_direita:   { x: 1734 / 3840, y: 2536 / 3840, color: '#ef4444' },
@@ -1023,7 +937,26 @@
       { id: 12, arquivo: '12_cantando_musica.png',      nome: 'Cantando / Música' },
       { id: 13, arquivo: '13_curioso_dentinho.png',     nome: 'Curioso / Dentinho' },
       { id: 14, arquivo: '14_apaixonado_coracoes.png',  nome: 'Apaixonado / Corações' },
-      { id: 15, arquivo: '15_tonto_espiral.png',        nome: 'Tonto / Espiral' }
+      { id: 15, arquivo: '15_tonto_espiral.png',        nome: 'Tonto / Espiral' },
+      { id: 16, arquivo: '16_falando_suave.png',        nome: 'Falando (Suave)' },
+      { id: 17, arquivo: '17_falando_aberto.png',       nome: 'Falando (Aberto)' }
+    ];
+
+    const FEFO_VOICES = [
+      { id: 'jingle',   label: '🎵 Vinheta FEFO',       url: '../repository/voice_fefo_dataset/fefo_jingle.wav' },
+      { id: 'feliz',    label: '💜 Fico Feliz por Vc',  url: '../repository/voice_fefo_dataset/ficofelizporvc.wav' },
+      { id: 'juntos',   label: '🤝 Vamos Fazer Juntos', url: '../repository/voice_fefo_dataset/vamosfazerjuntos.wav' },
+      { id: 'respirar', label: '🌬️ Respire Fundo',      url: '../repository/voice_fefo_dataset/respirefundo.wav' },
+      { id: 'colegas',  label: '🏫 Respeitar Colegas',  url: '../repository/voice_fefo_dataset/respeitarcolegas.wav' },
+      { id: 'demo',     label: '🎙️ Demo Oficial',       url: '../repository/audio/fefo_demo_oficial.wav' }
+    ];
+
+    const ROUTINES = [
+      { id: 'escola',   icon: '🏫', name: 'Hora da Escola',  scen: 'sala_aula',  tod: 'dia',   move: 'wave',   expr: 4,  phrase: 'Olá amigos! Vamos aprender com calma.', voice: '../repository/voice_fefo_dataset/respeitarcolegas.wav' },
+      { id: 'dormir',   icon: '🛏️', name: 'Hora de Dormir',  scen: 'quarto',     tod: 'noite', move: 'sleep',  expr: 10, phrase: 'Boa noite! Respirando bem devagar...',    voice: '../repository/voice_fefo_dataset/respirefundo.wav' },
+      { id: 'passeio',  icon: '🚗', name: 'Passeio Seguro',  scen: 'via_carros', tod: 'dia',   move: 'waddle', expr: 3,  phrase: 'Caminhando na calçada com segurança!',   voice: '../repository/voice_fefo_dataset/vamosfazerjuntos.wav' },
+      { id: 'brincar',  icon: '🛝', name: 'Hora de Brincar', scen: 'pracinha',   tod: 'tarde', move: 'jump',   expr: 11, phrase: 'Que alegria brincar na pracinha!',        voice: '../repository/voice_fefo_dataset/ficofelizporvc.wav' },
+      { id: 'acalmar',  icon: '🌳', name: 'Pausa Sensorial', scen: 'parque',     tod: 'tarde', move: 'sit',    expr: 2,  phrase: 'Respire fundo... está tudo tranquilo.',   voice: '../repository/voice_fefo_dataset/respirefundo.wav' }
     ];
 
     const PART_KEYS = Object.keys(PIVOTS);
@@ -1037,17 +970,28 @@
     const ctx = canvas.getContext('2d', { alpha: true });
     const stageWrap = document.getElementById('stageWrap');
 
+    // Interactive Studio State
     let animMode = 'bounce';
     let bpm = 125;
     let calmMotion = false;
+    let soundEnabled = false;
+    let effectsEnabled = true;
     let isManual = false;
     let bgMode = 'parque';
+    let timeOfDay = 'dia';
     let selectedExprId = 1;
-    let lipThreshold = 0.18;
+    let lipThreshold = 0.16;
+
+    let facingDir = 1; // 1 = left (default), -1 = right
+    let fefoOffsetX = 0; // -0.38 .. +0.38 of canvas width
+    let fefoScaleMult = 1.0;
+    let petTimer = 0;
+    let transitionAlpha = 0;
+    let activeRoutinePhrase = '';
+    let activeRoutineId = '';
 
     const manualState = { headRot: 0, legFRot: 0, legRRot: 0, tailRot: 0, earRot: 0 };
 
-    // Smooth current pose state for buttery transitions across 10 poses
     const smoothState = {
       rootY: 0, rootScaleX: 1, rootScaleY: 1, rootRot: 0,
       headRot: 0, legFLRot: 0, legFRRot: 0, legRLRot: 0, legRRRot: 0,
@@ -1057,12 +1001,12 @@
       txTail: 0, tyTail: 0
     };
 
-    // Blink
     let nextBlinkAt = performance.now() + 3400;
     let blinkUntil = 0;
 
     // Audio
     const audioEl = new Audio();
+    audioEl.crossOrigin = 'anonymous';
     let audioObjectUrl = null;
     let audioCtx = null;
     let analyserNode = null;
@@ -1078,28 +1022,80 @@
     let recordTimerHandle = null;
     let autoStopTimer = null;
 
+    // Timeline / Roteiro
+    let timeline = [];
+    let isPlayingTimeline = false;
+    let timelineIdx = 0;
+    let timelineTimer = null;
+
     function updateLoadBadge() {
       const el = document.getElementById('loadStatus');
-      const totalE = exprList.length || 15;
+      const totalE = exprList.length || 17;
       if (partsLoaded >= PART_KEYS.length && exprsLoaded >= totalE) {
         el.textContent = `✓ Pronto (${PART_KEYS.length} peças • ${exprsLoaded} visores)`;
         el.style.color = 'var(--green-accent)';
       } else {
-        el.textContent = `Carregando ${partsLoaded}/${PART_KEYS.length} peças • ${exprsLoaded}/${totalE} visores`;
+        el.textContent = `Carregando ${partsLoaded}/${PART_KEYS.length} • ${exprsLoaded}/${totalE}`;
       }
     }
 
-    function buildMovesUI() {
-      const grid = document.getElementById('movesGrid');
-      grid.innerHTML = '';
+    function buildUI() {
+      // Movements
+      const mGrid = document.getElementById('movesGrid');
+      mGrid.innerHTML = '';
       MOVEMENTS.forEach(mv => {
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.id = `moveBtn_${mv.id}`;
         btn.className = 'move-btn' + (mv.id === animMode ? ' active' : '');
         btn.innerHTML = `<span class="move-icon">${mv.icon}</span><span>${mv.name}</span>`;
-        btn.onclick = () => setAnimMode(mv.id);
-        grid.appendChild(btn);
+        btn.onclick = () => {
+          activeRoutinePhrase = '';
+          activeRoutineId = '';
+          updateRoutineHighlight();
+          setAnimMode(mv.id);
+        };
+        mGrid.appendChild(btn);
+      });
+
+      // Scenarios
+      const sGrid = document.getElementById('scenariosGrid');
+      sGrid.innerHTML = '';
+      const sItems = [{ id: 'stage', icon: '🌌', name: 'Palco FEFO' }];
+      if (typeof FefoScenarios !== 'undefined') sItems.push(...FefoScenarios.SCENARIOS);
+      sItems.forEach(sc => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.id = `scenBtn_${sc.id}`;
+        btn.className = 'scen-btn' + (sc.id === bgMode ? ' active' : '');
+        btn.innerHTML = `<span>${sc.icon}</span><span>${sc.name}</span>`;
+        btn.onclick = () => updateBackground(sc.id);
+        sGrid.appendChild(btn);
+      });
+
+      // Routines
+      const rRow = document.getElementById('routinesRow');
+      rRow.innerHTML = '';
+      ROUTINES.forEach(rt => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.id = `rtBtn_${rt.id}`;
+        btn.className = 'routine-btn';
+        btn.innerHTML = `<span style="font-size:20px;">${rt.icon}</span><span>${rt.name}</span>`;
+        btn.onclick = () => applyRoutine(rt);
+        rRow.appendChild(btn);
+      });
+
+      // Built-in Voices
+      const vBox = document.getElementById('voiceChips');
+      vBox.innerHTML = '';
+      FEFO_VOICES.forEach(v => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'btn-sm';
+        btn.textContent = v.label;
+        btn.onclick = () => loadAndPlayVoiceUrl(v.url, v.label, true);
+        vBox.appendChild(btn);
       });
     }
 
@@ -1109,10 +1105,7 @@
       grid.innerHTML = '';
       items.forEach(item => {
         const img = new Image();
-        img.onload = () => {
-          exprsLoaded++;
-          updateLoadBadge();
-        };
+        img.onload = () => { exprsLoaded++; updateLoadBadge(); };
         img.src = `assets/expressoes/${item.arquivo}`;
         exprImages[item.id] = img;
 
@@ -1126,7 +1119,6 @@
         const thumb = document.createElement('img');
         thumb.alt = item.nome;
         thumb.src = `assets/expressoes/${item.arquivo}`;
-
         const num = document.createElement('span');
         num.className = 'expr-num';
         num.textContent = String(item.id).padStart(2, '0');
@@ -1138,23 +1130,17 @@
     }
 
     async function loadAllAssets() {
-      buildMovesUI();
-      buildScenariosUI();
+      buildUI();
       PART_KEYS.forEach(key => {
         const img = new Image();
-        img.onload = () => {
-          partsLoaded++;
-          updateLoadBadge();
-        };
+        img.onload = () => { partsLoaded++; updateLoadBadge(); };
         img.src = `assets/pecas/${key}.png`;
         partImages[key] = img;
       });
-
       try {
         const resp = await fetch('assets/expressoes/manifest.json');
         if (resp.ok) {
-          const data = await resp.json();
-          buildExpressionsUI(data);
+          buildExpressionsUI(await resp.json());
           return;
         }
       } catch (e) {}
@@ -1168,7 +1154,7 @@
         `${mv.icon} ${mv.name} • #${String(activeExprId).padStart(2, '0')} ${ex.nome}`;
     }
 
-    function setAnimMode(mode) {
+    function setAnimMode(mode, skipAutoExpr = false) {
       animMode = mode;
       isManual = false;
       MOVEMENTS.forEach(mv => {
@@ -1178,10 +1164,9 @@
       const mv = MOVEMENTS.find(m => m.id === mode);
       if (mv) {
         document.getElementById('activeMoveLabel').textContent = mv.name;
-        selectExpression(mv.defaultExpr);
+        if (!skipAutoExpr) selectExpression(mv.defaultExpr);
       }
-      // Enable beat/audio lip-sync automatically on sing mode
-      document.getElementById('chkLipSync').checked = (mode === 'sing');
+      if (soundEnabled && typeof FefoEffects !== 'undefined') FefoEffects.playSoftPop();
     }
 
     function selectExpression(id) {
@@ -1191,9 +1176,77 @@
         if (b) b.classList.toggle('active', item.id === id);
       });
       const found = exprList.find(e => e.id === id) || EXPRESSIONS_FALLBACK.find(e => e.id === id);
-      if (found) {
-        document.getElementById('activeExprLabel').textContent = `${String(id).padStart(2, '0')} • ${found.nome}`;
+      if (found) document.getElementById('activeExprLabel').textContent = `${String(id).padStart(2, '0')} • ${found.nome}`;
+    }
+
+    function updateBackground(mode) {
+      if (bgMode !== mode) transitionAlpha = 0.55;
+      bgMode = mode;
+      stageWrap.classList.toggle('checkerboard', mode === 'transparent');
+      if (mode === 'chroma') stageWrap.style.backgroundColor = '#00ff00';
+      else if (mode === 'white') stageWrap.style.backgroundColor = '#ffffff';
+      else stageWrap.style.backgroundColor = '#0b1220';
+
+      const sel = document.getElementById('selBg');
+      if (sel && sel.value !== mode) sel.value = mode;
+
+      const labelMap = { stage: '🌌 Palco FEFO', transparent: 'Transparente (Alpha)', chroma: 'Chroma Verde', white: 'Branco' };
+      if (typeof FefoScenarios !== 'undefined') FefoScenarios.SCENARIOS.forEach(s => { labelMap[s.id] = `${s.icon} ${s.name}`; });
+      const lbl = document.getElementById('activeScenarioLabel');
+      if (lbl) lbl.textContent = labelMap[mode] || mode;
+
+      document.querySelectorAll('.scen-btn').forEach(b => b.classList.toggle('active', b.id === `scenBtn_${mode}`));
+    }
+
+    function setTimeOfDay(tod) {
+      if (timeOfDay !== tod) transitionAlpha = 0.45;
+      timeOfDay = tod;
+      ['dia', 'tarde', 'noite'].forEach(id => {
+        const b = document.getElementById(`tod_${id}`);
+        if (b) b.classList.toggle('active', id === tod);
+      });
+    }
+
+    function toggleFacing() {
+      facingDir *= -1;
+      document.getElementById('btnFlip').textContent = facingDir === 1 ? '↔️ Virar Lado (⬅️)' : '↔️ Virar Lado (➡️)';
+    }
+
+    function updateScaleMult(val) {
+      fefoScaleMult = parseInt(val, 10) / 100;
+      document.getElementById('txtScale').textContent = `${fefoScaleMult.toFixed(2)}×`;
+    }
+
+    function resetPosition() {
+      fefoOffsetX = 0;
+      fefoScaleMult = 1.0;
+      facingDir = 1;
+      document.getElementById('slScale').value = 100;
+      document.getElementById('txtScale').textContent = '1.00×';
+      document.getElementById('btnFlip').textContent = '↔️ Virar Lado (⬅️)';
+    }
+
+    function toggleFullscreen() {
+      if (!document.fullscreenElement) {
+        stageWrap.requestFullscreen && stageWrap.requestFullscreen().catch(() => {});
+      } else {
+        document.exitFullscreen && document.exitFullscreen();
       }
+    }
+
+    function toggleSound() {
+      soundEnabled = !soundEnabled;
+      const btn = document.getElementById('btnSound');
+      btn.classList.toggle('active', soundEnabled);
+      btn.textContent = soundEnabled ? '🔊 Som (Ativo)' : '🔇 Som';
+      if (soundEnabled && typeof FefoEffects !== 'undefined') FefoEffects.playTapChime();
+    }
+
+    function toggleEffects() {
+      effectsEnabled = !effectsEnabled;
+      const btn = document.getElementById('btnEffects');
+      btn.classList.toggle('fx-active', effectsEnabled);
+      btn.textContent = effectsEnabled ? '✨ Efeitos' : '✨ Efeitos (Off)';
     }
 
     function toggleCalmMotion() {
@@ -1205,8 +1258,7 @@
 
     function updateBpm(val) {
       bpm = parseInt(val, 10);
-      const mult = (bpm / 125).toFixed(1);
-      document.getElementById('txtBpm').textContent = `${bpm} BPM • ${mult}×`;
+      document.getElementById('txtBpm').textContent = `${bpm} BPM • ${(bpm / 125).toFixed(1)}×`;
       const sl = document.getElementById('slBpm');
       if (sl && parseInt(sl.value, 10) !== bpm) sl.value = bpm;
       const presets = { spdSlow: 70, spdNormal: 125, spdFast: 165 };
@@ -1216,59 +1268,11 @@
       });
     }
 
-    function setBpm(val) {
-      updateBpm(val);
-    }
+    function setBpm(val) { updateBpm(val); }
 
     function updateLipSens(val) {
       lipThreshold = parseInt(val, 10) / 100;
       document.getElementById('txtLipSens').textContent = `${val}%`;
-    }
-
-    function buildScenariosUI() {
-      const grid = document.getElementById('scenariosGrid');
-      if (!grid) return;
-      grid.innerHTML = '';
-      const items = [{ id: 'stage', icon: '🌌', name: 'Palco FEFO' }];
-      if (typeof FefoScenarios !== 'undefined') {
-        items.push(...FefoScenarios.SCENARIOS);
-      }
-      items.forEach(sc => {
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.id = `scenBtn_${sc.id}`;
-        btn.className = 'scen-btn' + (sc.id === bgMode ? ' active' : '');
-        btn.innerHTML = `<span>${sc.icon}</span><span>${sc.name}</span>`;
-        btn.onclick = () => updateBackground(sc.id);
-        grid.appendChild(btn);
-      });
-    }
-
-    function updateBackground(mode) {
-      bgMode = mode;
-      stageWrap.classList.toggle('checkerboard', mode === 'transparent');
-      if (mode === 'chroma') stageWrap.style.backgroundColor = '#00ff00';
-      else if (mode === 'white') stageWrap.style.backgroundColor = '#ffffff';
-      else stageWrap.style.backgroundColor = '#0b1220';
-
-      const sel = document.getElementById('selBg');
-      if (sel && sel.value !== mode) sel.value = mode;
-
-      const labelMap = {
-        stage: 'Palco FEFO',
-        transparent: 'Transparente (Alpha)',
-        chroma: 'Chroma Verde',
-        white: 'Branco'
-      };
-      if (typeof FefoScenarios !== 'undefined') {
-        FefoScenarios.SCENARIOS.forEach(s => { labelMap[s.id] = `${s.icon} ${s.name}`; });
-      }
-      const lbl = document.getElementById('activeScenarioLabel');
-      if (lbl) lbl.textContent = labelMap[mode] || mode;
-
-      document.querySelectorAll('.scen-btn').forEach(b => {
-        b.classList.toggle('active', b.id === `scenBtn_${mode}`);
-      });
     }
 
     function updateResolution(val) {
@@ -1277,6 +1281,64 @@
       canvas.height = h;
       stageWrap.style.aspectRatio = `${w} / ${h}`;
     }
+
+    function updateRoutineHighlight() {
+      ROUTINES.forEach(rt => {
+        const b = document.getElementById(`rtBtn_${rt.id}`);
+        if (b) b.classList.toggle('active', rt.id === activeRoutineId);
+      });
+    }
+
+    function applyRoutine(rt) {
+      activeRoutineId = rt.id;
+      activeRoutinePhrase = rt.phrase;
+      updateRoutineHighlight();
+      updateBackground(rt.scen);
+      setTimeOfDay(rt.tod);
+      setAnimMode(rt.move, true);
+      selectExpression(rt.expr);
+      if (soundEnabled && rt.voice) {
+        loadAndPlayVoiceUrl(rt.voice, rt.name, true);
+      }
+    }
+
+    // Direct Pointer Interaction (Tap/Pet + Horizontal Drag)
+    let pointerDown = false;
+    let pointerStartX = 0;
+    let pointerStartOffset = 0;
+    let pointerMoved = 0;
+
+    canvas.addEventListener('pointerdown', (e) => {
+      pointerDown = true;
+      pointerStartX = e.clientX;
+      pointerStartOffset = fefoOffsetX;
+      pointerMoved = 0;
+      canvas.setPointerCapture && canvas.setPointerCapture(e.pointerId);
+    });
+
+    canvas.addEventListener('pointermove', (e) => {
+      if (!pointerDown) return;
+      const rect = canvas.getBoundingClientRect();
+      const dx = e.clientX - pointerStartX;
+      pointerMoved = Math.max(pointerMoved, Math.abs(dx));
+      if (pointerMoved > 8 && rect.width > 0) {
+        fefoOffsetX = Math.max(-0.38, Math.min(0.38, pointerStartOffset + dx / rect.width));
+      }
+    });
+
+    canvas.addEventListener('pointerup', (e) => {
+      if (!pointerDown) return;
+      pointerDown = false;
+      if (pointerMoved <= 10) {
+        // Trigger happy pet reaction!
+        petTimer = 0.44;
+        const geom = getStageGeometry();
+        if (typeof FefoEffects !== 'undefined') {
+          FefoEffects.burstHearts(geom.ox + geom.side * 0.5, geom.oy + geom.side * 0.35, Math.max(0.6, geom.h / 1080));
+          if (soundEnabled) FefoEffects.playTapChime();
+        }
+      }
+    });
 
     function manualControl(part, val) {
       isManual = true;
@@ -1295,11 +1357,11 @@
       isManual = false;
     }
 
-    // Audio Graph
+    // Audio & Voice Playback
     function ensureAudioGraph() {
       if (audioCtx) return;
-      const AudioContextCls = window.AudioContext || window.webkitAudioContext;
-      audioCtx = new AudioContextCls();
+      const Ctx = window.AudioContext || window.webkitAudioContext;
+      audioCtx = new Ctx();
       const source = audioCtx.createMediaElementSource(audioEl);
       analyserNode = audioCtx.createAnalyser();
       analyserNode.fftSize = 512;
@@ -1312,9 +1374,31 @@
 
     function formatTime(sec) {
       if (!Number.isFinite(sec) || sec < 0) return '00:00';
-      const m = Math.floor(sec / 60);
-      const s = Math.floor(sec % 60);
-      return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+      return `${String(Math.floor(sec / 60)).padStart(2, '0')}:${String(Math.floor(sec % 60)).padStart(2, '0')}`;
+    }
+
+    async function loadAndPlayVoiceUrl(url, label, autoplay = true) {
+      if (audioObjectUrl) {
+        URL.revokeObjectURL(audioObjectUrl);
+        audioObjectUrl = null;
+      }
+      audioEl.src = url;
+      audioEl.load();
+      hasAudioFile = true;
+      document.getElementById('audioFileName').textContent = `🔊 ${label}`;
+      document.getElementById('btnAudioPlay').disabled = false;
+      document.getElementById('btnAudioRestart').disabled = false;
+      document.getElementById('audioScrub').disabled = false;
+      document.getElementById('chkLipSync').checked = true;
+      if (autoplay) {
+        ensureAudioGraph();
+        if (audioCtx.state === 'suspended') await audioCtx.resume();
+        audioEl.currentTime = 0;
+        try {
+          await audioEl.play();
+          document.getElementById('btnAudioPlay').textContent = '⏸ Pausar';
+        } catch (err) {}
+      }
     }
 
     document.getElementById('audioFileInput').addEventListener('change', (e) => {
@@ -1333,8 +1417,7 @@
     });
 
     audioEl.addEventListener('loadedmetadata', () => {
-      const scrub = document.getElementById('audioScrub');
-      scrub.max = audioEl.duration || 100;
+      document.getElementById('audioScrub').max = audioEl.duration || 100;
       document.getElementById('audioTime').textContent = `00:00 / ${formatTime(audioEl.duration)}`;
     });
 
@@ -1383,20 +1466,138 @@
       return Math.sqrt(sum / audioTimeData.length);
     }
 
-    // Rig Geometry & Canvas Helpers (Cat-scale proportions inside 3-layer scenarios)
+    // Timeline / Roteiro de Cenas (Suggestion 1)
+    function renderTimelineUI() {
+      const list = document.getElementById('timelineList');
+      const totalSec = timeline.reduce((acc, s) => acc + s.duration, 0);
+      document.getElementById('timelineTotal').textContent = `${timeline.length} cenas • ${totalSec}s`;
+
+      if (timeline.length === 0) {
+        list.innerHTML = '<div class="panel-sub">Monte a sequência acima ou clique em "✨ Roteiro Exemplo" para testar.</div>';
+        return;
+      }
+
+      list.innerHTML = '';
+      timeline.forEach((sc, idx) => {
+        const row = document.createElement('div');
+        row.className = 'timeline-item' + (isPlayingTimeline && idx === timelineIdx ? ' playing' : '');
+        const mv = MOVEMENTS.find(m => m.id === sc.move) || MOVEMENTS[0];
+        row.innerHTML =
+          `<span><strong>#${idx + 1}</strong> ${mv.icon} ${mv.name} • <em>${sc.scen}</em> (${sc.tod}) • #${String(sc.expr).padStart(2, '0')} • <strong>${sc.duration}s</strong></span>` +
+          `<span class="inline-actions" style="gap:4px;">` +
+          `<button type="button" class="btn-sm" style="min-height:28px;padding:2px 8px;" onclick="moveScene(${idx}, -1)">↑</button>` +
+          `<button type="button" class="btn-sm" style="min-height:28px;padding:2px 8px;" onclick="moveScene(${idx}, 1)">↓</button>` +
+          `<button type="button" class="btn-sm" style="min-height:28px;padding:2px 8px;" onclick="removeScene(${idx})">✕</button>` +
+          `</span>`;
+        list.appendChild(row);
+      });
+    }
+
+    function addCurrentToTimeline() {
+      const dur = Math.max(1, Math.min(60, parseInt(document.getElementById('txtSceneDur').value, 10) || 4));
+      timeline.push({ move: animMode, scen: bgMode, tod: timeOfDay, expr: selectedExprId, bpm, facing: facingDir, duration: dur });
+      renderTimelineUI();
+    }
+
+    function loadExampleTimeline() {
+      timeline = [
+        { move: 'wave',      scen: 'parque',     tod: 'dia',   expr: 4,  bpm: 120, facing: 1,  duration: 3 },
+        { move: 'waddle',    scen: 'via_carros', tod: 'dia',   expr: 3,  bpm: 125, facing: 1,  duration: 4 },
+        { move: 'sing',      scen: 'pracinha',   tod: 'tarde', expr: 12, bpm: 130, facing: 1,  duration: 4 },
+        { move: 'celebrate', scen: 'quarto',     tod: 'noite', expr: 9,  bpm: 140, facing: -1, duration: 3 }
+      ];
+      renderTimelineUI();
+    }
+
+    function clearTimeline() {
+      stopTimelinePlayback();
+      timeline = [];
+      renderTimelineUI();
+    }
+
+    function moveScene(idx, dir) {
+      const ni = idx + dir;
+      if (ni < 0 || ni >= timeline.length) return;
+      const tmp = timeline[idx];
+      timeline[idx] = timeline[ni];
+      timeline[ni] = tmp;
+      renderTimelineUI();
+    }
+
+    function removeScene(idx) {
+      timeline.splice(idx, 1);
+      renderTimelineUI();
+    }
+
+    function applyTimelineScene(sc) {
+      updateBackground(sc.scen);
+      setTimeOfDay(sc.tod);
+      setAnimMode(sc.move, true);
+      selectExpression(sc.expr);
+      setBpm(sc.bpm || 125);
+      facingDir = sc.facing || 1;
+      document.getElementById('btnFlip').textContent = facingDir === 1 ? '↔️ Virar Lado (⬅️)' : '↔️ Virar Lado (➡️)';
+    }
+
+    function stepTimeline(autoRecordStop) {
+      if (!isPlayingTimeline || timelineIdx >= timeline.length) {
+        stopTimelinePlayback();
+        if (autoRecordStop && isRecording) stopRecording();
+        return;
+      }
+      const sc = timeline[timelineIdx];
+      applyTimelineScene(sc);
+      renderTimelineUI();
+      timelineTimer = setTimeout(() => {
+        timelineIdx++;
+        stepTimeline(autoRecordStop);
+      }, sc.duration * 1000);
+    }
+
+    function toggleTimelinePlayback() {
+      if (isPlayingTimeline) {
+        stopTimelinePlayback();
+        return;
+      }
+      if (timeline.length === 0) loadExampleTimeline();
+      isPlayingTimeline = true;
+      timelineIdx = 0;
+      document.getElementById('btnPlayTimeline').textContent = '⏹ Parar Roteiro';
+      stepTimeline(false);
+    }
+
+    function stopTimelinePlayback() {
+      isPlayingTimeline = false;
+      clearTimeout(timelineTimer);
+      document.getElementById('btnPlayTimeline').textContent = '▶ Reproduzir Roteiro';
+      renderTimelineUI();
+    }
+
+    async function recordFullTimeline() {
+      if (timeline.length === 0) loadExampleTimeline();
+      stopTimelinePlayback();
+      document.getElementById('selDuration').value = 'manual';
+      await startRecording();
+      isPlayingTimeline = true;
+      timelineIdx = 0;
+      document.getElementById('btnPlayTimeline').textContent = '⏹ Parar Roteiro';
+      stepTimeline(true);
+    }
+
+    // Rig Geometry & Canvas Rendering
     function getStageGeometry() {
       const w = canvas.width;
       const h = canvas.height;
       const isWorld = typeof FefoScenarios !== 'undefined' && FefoScenarios.isScenarioId(bgMode);
       if (isWorld) {
-        const side = Math.min(w * 0.56, h * 0.48);
+        const side = Math.min(w * 0.56, h * 0.48) * fefoScaleMult;
         const groundY = h * 0.88;
-        const ox = (w - side) / 2;
+        const ox = (w - side) / 2 + fefoOffsetX * w;
         const oy = groundY - 0.77 * side;
         return { w, h, side, ox, oy, groundY };
       }
-      const side = Math.min(w, h) * 0.86;
-      const ox = (w - side) / 2;
+      const side = Math.min(w, h) * 0.86 * fefoScaleMult;
+      const ox = (w - side) / 2 + fefoOffsetX * w;
       const oy = (h - side) / 2;
       const groundY = oy + 0.77 * side;
       return { w, h, side, ox, oy, groundY };
@@ -1440,20 +1641,11 @@
         return;
       }
       if (bgMode === 'transparent') return;
-      if (bgMode === 'chroma') {
-        ctx.fillStyle = '#00ff00';
-        ctx.fillRect(0, 0, geom.w, geom.h);
-      } else if (bgMode === 'white') {
-        ctx.fillStyle = '#ffffff';
-        ctx.fillRect(0, 0, geom.w, geom.h);
-      } else {
-        const grad = ctx.createRadialGradient(
-          geom.w / 2, geom.h / 2, geom.side * 0.05,
-          geom.w / 2, geom.h / 2, Math.max(geom.w, geom.h) * 0.65
-        );
-        grad.addColorStop(0, '#3b0764');
-        grad.addColorStop(0.55, '#1e1b4b');
-        grad.addColorStop(1, '#090e1a');
+      if (bgMode === 'chroma') { ctx.fillStyle = '#00ff00'; ctx.fillRect(0, 0, geom.w, geom.h); }
+      else if (bgMode === 'white') { ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, geom.w, geom.h); }
+      else {
+        const grad = ctx.createRadialGradient(geom.w / 2, geom.h / 2, geom.side * 0.05, geom.w / 2, geom.h / 2, Math.max(geom.w, geom.h) * 0.65);
+        grad.addColorStop(0, '#3b0764'); grad.addColorStop(0.55, '#1e1b4b'); grad.addColorStop(1, '#090e1a');
         ctx.fillStyle = grad;
         ctx.fillRect(0, 0, geom.w, geom.h);
       }
@@ -1476,25 +1668,42 @@
       ctx.restore();
     }
 
+    function drawRoutineBanner(geom) {
+      if (!activeRoutinePhrase || !document.getElementById('chkRoutineCaption').checked) return;
+      const u = geom.h / 1080;
+      ctx.save();
+      ctx.font = `800 ${Math.round(30 * u)}px Nunito, sans-serif`;
+      const tw = ctx.measureText(activeRoutinePhrase).width;
+      const bw = Math.min(geom.w * 0.86, tw + 68 * u);
+      const bh = 62 * u;
+      const bx = (geom.w - bw) / 2;
+      const by = 24 * u;
+      ctx.fillStyle = 'rgba(15, 23, 42, 0.76)';
+      ctx.strokeStyle = 'rgba(248, 250, 252, 0.28)';
+      ctx.lineWidth = 3 * u;
+      ctx.beginPath(); ctx.roundRect(bx, by, bw, bh, 31 * u); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#f8fafc';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(activeRoutinePhrase, geom.w / 2, by + bh / 2);
+      ctx.restore();
+    }
+
     function drawPivotMarkers(geom, st) {
       if (!document.getElementById('chkPivots').checked || isRecording) return;
       const r = Math.max(6, geom.side * 0.008);
       ctx.save();
+      const cx = geom.ox + geom.side * 0.5;
+      ctx.translate(cx, 0); ctx.scale(facingDir, 1); ctx.translate(-cx, 0);
       applyBodyTransform(geom, st);
       Object.entries(PIVOTS).forEach(([key, pv]) => {
         ctx.save();
-        if (key === 'orelha_direita' || key === 'visor_face' || key === 'cabeca' || key === 'orelha_esquerda') {
-          applyHeadTransform(geom, st);
-        }
+        if (key === 'orelha_direita' || key === 'visor_face' || key === 'cabeca' || key === 'orelha_esquerda') applyHeadTransform(geom, st);
         const px = geom.ox + pv.x * geom.side;
         const py = geom.oy + pv.y * geom.side;
-        ctx.beginPath();
-        ctx.arc(px, py, r, 0, Math.PI * 2);
-        ctx.fillStyle = pv.color;
-        ctx.fill();
-        ctx.lineWidth = Math.max(2, r * 0.3);
-        ctx.strokeStyle = '#ffffff';
-        ctx.stroke();
+        ctx.beginPath(); ctx.arc(px, py, r, 0, Math.PI * 2);
+        ctx.fillStyle = pv.color; ctx.fill();
+        ctx.lineWidth = Math.max(2, r * 0.3); ctx.strokeStyle = '#ffffff'; ctx.stroke();
         ctx.restore();
       });
       ctx.restore();
@@ -1504,17 +1713,21 @@
       const lipOn = document.getElementById('chkLipSync').checked;
       const blinkOn = document.getElementById('chkAutoBlink').checked;
 
+      // 3-phase Lip-Sync: Singing uses 12, Speaking uses 16 (soft) and 17 (open)
       if (lipOn && hasAudioFile && !audioEl.paused) {
-        if (rms > lipThreshold * 1.85 && exprImages[11]) return 11;
-        if (rms > lipThreshold && exprImages[12]) return 12;
+        if (animMode === 'sing') {
+          if (rms > lipThreshold * 1.8 && exprImages[11]) return 11;
+          if (rms > lipThreshold && exprImages[12]) return 12;
+        } else {
+          if (rms > lipThreshold * 1.75 && exprImages[17]) return 17;
+          if (rms > lipThreshold && exprImages[16]) return 16;
+        }
       } else if (lipOn && !hasAudioFile && animMode === 'sing') {
         if (Math.sin(beatPhase) > -0.15 && exprImages[12]) return 12;
         return 3;
-      } else if (lipOn && !hasAudioFile) {
-        if (Math.sin(beatPhase) > 0.05 && exprImages[12]) return 12;
       }
 
-      if (blinkOn && (selectedExprId === 1 || selectedExprId === 13 || selectedExprId === 12)) {
+      if (blinkOn && (selectedExprId === 1 || selectedExprId === 13 || selectedExprId === 12 || selectedExprId === 16 || selectedExprId === 17)) {
         if (now >= nextBlinkAt && blinkUntil === 0) blinkUntil = now + 140;
         if (blinkUntil > 0) {
           if (now < blinkUntil && exprImages[2]) return 2;
@@ -1537,13 +1750,10 @@
 
       if (isManual) {
         t.headRot = manualState.headRot;
-        t.legFLRot = manualState.legFRot;
-        t.legFRRot = -manualState.legFRot;
-        t.legRLRot = manualState.legRRot;
-        t.legRRRot = -manualState.legRRot;
+        t.legFLRot = manualState.legFRot; t.legFRRot = -manualState.legFRot;
+        t.legRLRot = manualState.legRRot; t.legRRRot = -manualState.legRRot;
         t.tailRot = manualState.tailRot;
-        t.earLRot = manualState.earRot;
-        t.earRRot = -manualState.earRot;
+        t.earLRot = manualState.earRot; t.earRRot = -manualState.earRot;
         return t;
       }
 
@@ -1554,16 +1764,12 @@
         const cycle = Math.sin(beatPhase);
         if (cycle < 0) {
           const sq = Math.abs(cycle) * 0.12 * amp * audioBoost;
-          t.rootScaleY = 1 - sq;
-          t.rootScaleX = 1 + sq * 0.7;
-          t.rootY = Math.abs(cycle) * 12 * amp * audioBoost;
-          t.shadowScale = 1 + sq * 1.5;
+          t.rootScaleY = 1 - sq; t.rootScaleX = 1 + sq * 0.7;
+          t.rootY = Math.abs(cycle) * 12 * amp * audioBoost; t.shadowScale = 1 + sq * 1.5;
         } else {
           const stf = cycle * 0.08 * amp * audioBoost;
-          t.rootScaleY = 1 + stf;
-          t.rootScaleX = 1 - stf * 0.4;
-          t.rootY = -cycle * 22 * amp * audioBoost;
-          t.shadowScale = Math.max(0.65, 1 - cycle * 0.35 * amp);
+          t.rootScaleY = 1 + stf; t.rootScaleX = 1 - stf * 0.4;
+          t.rootY = -cycle * 22 * amp * audioBoost; t.shadowScale = Math.max(0.65, 1 - cycle * 0.35 * amp);
         }
         t.headRot = Math.sin(beatPhase - 0.4) * 5 * amp;
         t.tailRot = Math.sin(beatPhase - 0.7) * 14 * amp;
@@ -1573,28 +1779,17 @@
         t.legFRRot = -Math.sin(beatPhase) * 4 * amp;
         t.legRLRot = Math.sin(beatPhase) * 3 * amp;
         t.legRRRot = -Math.sin(beatPhase) * 3 * amp;
-
       } else if (animMode === 'waddle') {
         const walk = Math.sin(beatPhase * 0.85);
-        t.rootRot = walk * 4.5 * amp;
-        t.rootY = Math.abs(walk) * -8 * amp;
-        t.legFLRot = walk * 22 * amp;
-        t.legRRRot = -walk * 18 * amp;
-        t.legFRRot = -walk * 22 * amp;
-        t.legRLRot = walk * 18 * amp;
-        t.headRot = -walk * 4 * amp;
-        t.tailRot = -walk * 12 * amp;
-        t.earLRot = walk * 6 * amp;
-        t.earRRot = -walk * 6 * amp;
-        t.shadowScale = 0.95;
-
+        t.rootRot = walk * 4.5 * amp; t.rootY = Math.abs(walk) * -8 * amp;
+        t.legFLRot = walk * 22 * amp; t.legRRRot = -walk * 18 * amp;
+        t.legFRRot = -walk * 22 * amp; t.legRLRot = walk * 18 * amp;
+        t.headRot = -walk * 4 * amp; t.tailRot = -walk * 12 * amp;
+        t.earLRot = walk * 6 * amp; t.earRRot = -walk * 6 * amp; t.shadowScale = 0.95;
       } else if (animMode === 'sit') {
-        // Sentado como gatinho: tronco erguido, patas traseiras aconchegadas, dianteiras apoiadas
         const breath = Math.sin(scaledTime * 2.2);
-        t.rootRot = 23;
-        t.rootY = 16 + breath * 2.5 * amp;
-        t.rootScaleX = 1.03 + breath * 0.015 * amp;
-        t.rootScaleY = 0.96 - breath * 0.015 * amp;
+        t.rootRot = 23; t.rootY = 16 + breath * 2.5 * amp;
+        t.rootScaleX = 1.03 + breath * 0.015 * amp; t.rootScaleY = 0.96 - breath * 0.015 * amp;
         t.headRot = -19 + Math.sin(scaledTime * 1.6) * 2.5 * amp;
         t.legFLRot = -21; t.txFL = 0.004; t.tyFL = -0.004;
         t.legFRRot = -23; t.txFR = 0.004; t.tyFR = -0.004;
@@ -1602,51 +1797,33 @@
         t.legRRRot = 18;  t.txRR = -0.010; t.tyRR = 0.004;
         t.tailRot = -12 + Math.sin(scaledTime * 2.3) * 8 * amp;
         t.txTail = -0.018; t.tyTail = -0.010;
-        t.earLRot = 4 + Math.sin(scaledTime * 2.2) * 3 * amp;
-        t.earRRot = -4 - Math.sin(scaledTime * 2.2) * 3 * amp;
+        t.earLRot = 4 + Math.sin(scaledTime * 2.2) * 3 * amp; t.earRRot = -4 - Math.sin(scaledTime * 2.2) * 3 * amp;
         t.shadowScale = 1.08;
-
       } else if (animMode === 'wave') {
-        // Sentado como gatinho + patinha dianteira esquerda levantada acenando
         const breath = Math.sin(scaledTime * 2.4);
         const waveOsc = Math.sin(scaledTime * 7.2);
-        t.rootRot = 23;
-        t.rootY = 16 + breath * 2.5 * amp;
-        t.rootScaleX = 1.03;
-        t.rootScaleY = 0.96;
+        t.rootRot = 23; t.rootY = 16 + breath * 2.5 * amp;
+        t.rootScaleX = 1.03; t.rootScaleY = 0.96;
         t.headRot = -17 + Math.sin(scaledTime * 3.6) * 4 * amp;
-        t.legFLRot = 80 + waveOsc * 15 * amp;
-        t.txFL = 0.008; t.tyFL = -0.008;
+        t.legFLRot = 80 + waveOsc * 15 * amp; t.txFL = 0.008; t.tyFL = -0.008;
         t.legFRRot = -23; t.txFR = 0.004; t.tyFR = -0.004;
         t.legRLRot = 20;  t.txRL = -0.012; t.tyRL = 0.004;
         t.legRRRot = 18;  t.txRR = -0.010; t.tyRR = 0.004;
         t.tailRot = -10 + Math.sin(scaledTime * 5.2) * 12 * amp;
         t.txTail = -0.018; t.tyTail = -0.010;
-        t.earLRot = 9 + waveOsc * 4 * amp;
-        t.earRRot = -7 - waveOsc * 3 * amp;
+        t.earLRot = 9 + waveOsc * 4 * amp; t.earRRot = -7 - waveOsc * 3 * amp;
         t.shadowScale = 1.08;
-
       } else if (animMode === 'jump') {
         const jumpCycle = Math.sin(beatPhase * 0.6);
         if (jumpCycle < -0.2) {
           const sq = Math.abs(jumpCycle) * 0.2 * amp;
-          t.rootScaleY = 1 - sq;
-          t.rootScaleX = 1 + sq;
-          t.rootY = 16 * amp;
-          t.shadowScale = 1.35;
+          t.rootScaleY = 1 - sq; t.rootScaleX = 1 + sq; t.rootY = 16 * amp; t.shadowScale = 1.35;
         } else {
-          t.rootScaleY = 1 + 0.12 * amp;
-          t.rootScaleX = 1 - 0.08 * amp;
-          t.rootY = -jumpCycle * 50 * amp;
-          t.shadowScale = Math.max(0.55, 1 - jumpCycle * 0.45 * amp);
+          t.rootScaleY = 1 + 0.12 * amp; t.rootScaleX = 1 - 0.08 * amp;
+          t.rootY = -jumpCycle * 50 * amp; t.shadowScale = Math.max(0.55, 1 - jumpCycle * 0.45 * amp);
         }
-        t.headRot = Math.sin(scaledTime * 2) * 5 * amp;
-        t.tailRot = 15 * amp;
-        t.legFLRot = 16 * amp;
-        t.legFRRot = -12 * amp;
-        t.earLRot = 10 * amp;
-        t.earRRot = -10 * amp;
-
+        t.headRot = Math.sin(scaledTime * 2) * 5 * amp; t.tailRot = 15 * amp;
+        t.legFLRot = 16 * amp; t.legFRRot = -12 * amp; t.earLRot = 10 * amp; t.earRRot = -10 * amp;
       } else if (animMode === 'curious') {
         const slow = scaledTime * 2;
         t.rootY = Math.sin(slow * 1.5) * 2 * amp;
@@ -1654,63 +1831,49 @@
         t.tailRot = 10 + Math.sin(slow * 3) * 10 * amp;
         t.earLRot = Math.sin(slow * 5) > 0.8 ? Math.sin(slow * 22) * 12 * amp : 0;
         t.earRRot = -t.earLRot * 0.5;
-
       } else if (animMode === 'sleep') {
         const br = Math.sin(scaledTime * 1.3);
-        t.rootRot = 8;
-        t.rootY = 22 + br * 3 * amp;
-        t.rootScaleX = 1.04 + br * 0.025 * amp;
-        t.rootScaleY = 0.94 - br * 0.025 * amp;
+        t.rootRot = 8; t.rootY = 22 + br * 3 * amp;
+        t.rootScaleX = 1.04 + br * 0.025 * amp; t.rootScaleY = 0.94 - br * 0.025 * amp;
         t.headRot = -11 + br * 2 * amp;
-        t.legFLRot = -20; t.legFRRot = -20;
-        t.legRLRot = 22;  t.legRRRot = 20;
-        t.txRL = -0.008;  t.txRR = -0.008;
-        t.tailRot = -6 + br * 4 * amp;
-        t.earLRot = 10;   t.earRRot = -10;
-        t.shadowScale = 1.16;
-
+        t.legFLRot = -20; t.legFRRot = -20; t.legRLRot = 22; t.legRRRot = 20;
+        t.txRL = -0.008; t.txRR = -0.008; t.tailRot = -6 + br * 4 * amp;
+        t.earLRot = 10; t.earRRot = -10; t.shadowScale = 1.16;
       } else if (animMode === 'sing') {
         const beat = Math.sin(beatPhase);
         const sway = Math.sin(beatPhase * 0.5);
-        t.rootRot = sway * 4 * amp;
-        t.rootY = -Math.abs(beat) * 10 * amp;
-        t.rootScaleY = 1 + Math.abs(beat) * 0.05 * amp;
-        t.rootScaleX = 1 - Math.abs(beat) * 0.03 * amp;
-        t.headRot = beat * 6 * amp;
-        t.tailRot = sway * 16 * amp;
-        t.earLRot = beat * 8 * amp;
-        t.earRRot = -beat * 8 * amp;
-        t.legFLRot = sway * 10 * amp;
-        t.legFRRot = -sway * 10 * amp;
-
+        t.rootRot = sway * 4 * amp; t.rootY = -Math.abs(beat) * 10 * amp;
+        t.rootScaleY = 1 + Math.abs(beat) * 0.05 * amp; t.rootScaleX = 1 - Math.abs(beat) * 0.03 * amp;
+        t.headRot = beat * 6 * amp; t.tailRot = sway * 16 * amp;
+        t.earLRot = beat * 8 * amp; t.earRRot = -beat * 8 * amp;
+        t.legFLRot = sway * 10 * amp; t.legFRRot = -sway * 10 * amp;
       } else if (animMode === 'celebrate') {
         const fast = Math.sin(beatPhase * 1.4);
         const hop = Math.abs(fast);
         t.rootY = -hop * 28 * amp;
-        t.rootScaleY = 1 + (hop - 0.4) * 0.14 * amp;
-        t.rootScaleX = 1 - (hop - 0.4) * 0.07 * amp;
-        t.rootRot = Math.sin(beatPhase * 0.7) * 5 * amp;
-        t.headRot = -Math.sin(beatPhase * 0.7) * 6 * amp;
-        t.legFLRot = 30 + fast * 15 * amp;
-        t.legFRRot = 18 - fast * 12 * amp;
-        t.legRLRot = -fast * 12 * amp;
-        t.legRRRot = fast * 12 * amp;
-        t.tailRot = fast * 24 * amp;
-        t.earLRot = fast * 13 * amp;
-        t.earRRot = -fast * 13 * amp;
+        t.rootScaleY = 1 + (hop - 0.4) * 0.14 * amp; t.rootScaleX = 1 - (hop - 0.4) * 0.07 * amp;
+        t.rootRot = Math.sin(beatPhase * 0.7) * 5 * amp; t.headRot = -Math.sin(beatPhase * 0.7) * 6 * amp;
+        t.legFLRot = 30 + fast * 15 * amp; t.legFRRot = 18 - fast * 12 * amp;
+        t.legRLRot = -fast * 12 * amp; t.legRRRot = fast * 12 * amp;
+        t.tailRot = fast * 24 * amp; t.earLRot = fast * 13 * amp; t.earRRot = -fast * 13 * amp;
         t.shadowScale = Math.max(0.7, 1 - hop * 0.28 * amp);
-
       } else if (animMode === 'love') {
         const sway = Math.sin(scaledTime * 2.4);
-        t.rootRot = sway * 6.5 * amp;
-        t.rootY = -Math.abs(sway) * 5 * amp;
+        t.rootRot = sway * 6.5 * amp; t.rootY = -Math.abs(sway) * 5 * amp;
         t.rootScaleY = 1 + Math.abs(sway) * 0.03 * amp;
         t.headRot = Math.sin(scaledTime * 2.4 - 0.5) * 9 * amp;
         t.tailRot = Math.sin(scaledTime * 2.4 - 0.8) * 16 * amp;
-        t.earLRot = Math.sin(scaledTime * 2.4 - 0.6) * 7 * amp;
-        t.earRRot = -Math.sin(scaledTime * 2.4 - 0.6) * 7 * amp;
-        t.legFLRot = sway * 6 * amp;
-        t.legFRRot = -sway * 6 * amp;
+        t.earLRot = Math.sin(scaledTime * 2.4 - 0.6) * 7 * amp; t.earRRot = -Math.sin(scaledTime * 2.4 - 0.6) * 7 * amp;
+        t.legFLRot = sway * 6 * amp; t.legFRRot = -sway * 6 * amp;
+      }
+
+      if (petTimer > 0) {
+        const p = Math.sin((petTimer / 0.44) * Math.PI);
+        t.rootY -= p * 24;
+        t.rootScaleY += p * 0.1;
+        t.rootScaleX -= p * 0.05;
+        t.earLRot += p * 10;
+        t.earRRot -= p * 10;
       }
 
       return t;
@@ -1727,26 +1890,23 @@
       lastFrameTime = now;
       beatPhase += dt * (bpm / 60) * 2 * Math.PI;
       scaledTime += dt * (bpm / 125);
+      if (petTimer > 0) petTimer = Math.max(0, petTimer - dt);
+      if (transitionAlpha > 0) transitionAlpha = Math.max(0, transitionAlpha - dt * 1.9);
       if (animMode === 'waddle' && !isManual) {
-        walkScroll += dt * (bpm / 125) * (calmMotion ? 0.35 : 1.0);
+        walkScroll += dt * (bpm / 125) * facingDir * (calmMotion ? 0.35 : 1.0);
       }
-      const scenState = { scaledTime, walkScroll, calmMotion };
 
+      const scenState = { scaledTime, walkScroll, calmMotion, timeOfDay };
       const rms = getAudioRms();
       document.getElementById('vuFill').style.width = `${Math.min(100, rms * 280).toFixed(1)}%`;
 
       const target = computeTargetPose(beatPhase, scaledTime, rms);
       const alpha = isManual ? 0.35 : 0.16;
-      Object.keys(smoothState).forEach(k => {
-        smoothState[k] += (target[k] - smoothState[k]) * alpha;
-      });
+      Object.keys(smoothState).forEach(k => { smoothState[k] += (target[k] - smoothState[k]) * alpha; });
 
       const activeExprId = resolveActiveExpressionId(now, beatPhase, rms);
       const capKey = `${animMode}_${activeExprId}`;
-      if (capKey !== lastCaptionKey) {
-        lastCaptionKey = capKey;
-        updateCaption(activeExprId);
-      }
+      if (capKey !== lastCaptionKey) { lastCaptionKey = capKey; updateCaption(activeExprId); }
 
       const visorImg = exprImages[activeExprId] || partImages.visor_face;
       const geom = getStageGeometry();
@@ -1754,34 +1914,59 @@
       drawBackground(geom, scenState);
       drawGroundShadow(geom, smoothState.shadowScale);
 
+      const cxFlip = geom.ox + geom.side * 0.5;
       const drawBodyChild = (key, rot, tx = 0, ty = 0) => {
         ctx.save();
+        ctx.translate(cxFlip, 0); ctx.scale(facingDir, 1); ctx.translate(-cxFlip, 0);
         applyBodyTransform(geom, smoothState);
         drawPart(partImages[key], geom, key, rot, tx, ty);
         ctx.restore();
       };
-
       const drawHeadChild = (img, pivotKey, rot) => {
         ctx.save();
+        ctx.translate(cxFlip, 0); ctx.scale(facingDir, 1); ctx.translate(-cxFlip, 0);
         applyBodyTransform(geom, smoothState);
         applyHeadTransform(geom, smoothState);
         drawPart(img, geom, pivotKey, rot);
         ctx.restore();
       };
 
-      drawBodyChild('pata_dianteira_direita', smoothState.legFRRot, smoothState.txFR, smoothState.tyFR);    // Z-1
-      drawBodyChild('pata_traseira_direita', smoothState.legRRRot, smoothState.txRR, smoothState.tyRR);     // Z-2
-      drawBodyChild('rabo', smoothState.tailRot, smoothState.txTail, smoothState.tyTail);                   // Z-3
-      drawBodyChild('corpo', 0);                                                                            // Z-4
-      drawBodyChild('pata_traseira_esquerda', smoothState.legRLRot, smoothState.txRL, smoothState.tyRL);    // Z-5
-      drawHeadChild(partImages.orelha_direita, 'orelha_direita', smoothState.earRRot);                      // Z-6
-      drawHeadChild(visorImg, 'visor_face', 0);                                                             // Z-7
-      drawHeadChild(partImages.cabeca, 'cabeca', 0);                                                        // Z-8
-      drawBodyChild('pata_dianteira_esquerda', smoothState.legFLRot, smoothState.txFL, smoothState.tyFL);   // Z-9
-      drawHeadChild(partImages.orelha_esquerda, 'orelha_esquerda', smoothState.earLRot);                    // Z-10
+      drawBodyChild('pata_dianteira_direita', smoothState.legFRRot, smoothState.txFR, smoothState.tyFR);
+      drawBodyChild('pata_traseira_direita', smoothState.legRRRot, smoothState.txRR, smoothState.tyRR);
+      drawBodyChild('rabo', smoothState.tailRot, smoothState.txTail, smoothState.tyTail);
+      drawBodyChild('corpo', 0);
+      drawBodyChild('pata_traseira_esquerda', smoothState.legRLRot, smoothState.txRL, smoothState.tyRL);
+      drawHeadChild(partImages.orelha_direita, 'orelha_direita', smoothState.earRRot);
+      drawHeadChild(visorImg, 'visor_face', 0);
+      drawHeadChild(partImages.cabeca, 'cabeca', 0);
+      drawBodyChild('pata_dianteira_esquerda', smoothState.legFLRot, smoothState.txFL, smoothState.tyFL);
+      drawHeadChild(partImages.orelha_esquerda, 'orelha_esquerda', smoothState.earLRot);
 
       if (typeof FefoScenarios !== 'undefined' && FefoScenarios.isScenarioId(bgMode)) {
         FefoScenarios.drawInFrontOfFefo(ctx, geom, bgMode, scenState);
+      }
+
+      if (typeof FefoEffects !== 'undefined') {
+        FefoEffects.updateAndDraw(ctx, geom, {
+          dt,
+          animMode,
+          bgMode,
+          timeOfDay,
+          enabled: effectsEnabled,
+          calmMotion,
+          fefoCenterX: geom.ox + geom.side * 0.5,
+          fefoTopY: geom.oy + geom.side * 0.14,
+          fefoSize: geom.side
+        });
+      }
+
+      drawRoutineBanner(geom);
+
+      if (transitionAlpha > 0) {
+        ctx.save();
+        ctx.fillStyle = `rgba(15, 23, 42, ${transitionAlpha.toFixed(3)})`;
+        ctx.fillRect(0, 0, geom.w, geom.h);
+        ctx.restore();
       }
 
       drawPivotMarkers(geom, smoothState);
@@ -1789,11 +1974,20 @@
     }
 
     // Export Video / PNG
-    function pickSupportedMimeType(hasAudioTrack) {
-      const list = hasAudioTrack
+    function pickSupportedMimeType(hasAudioTrack, preferredFormat) {
+      const mp4List = hasAudioTrack
+        ? ['video/mp4;codecs=avc1.42E01E,mp4a.40.2', 'video/mp4;codecs=avc1', 'video/mp4']
+        : ['video/mp4;codecs=avc1.42E01E', 'video/mp4;codecs=avc1', 'video/mp4'];
+      const webmList = hasAudioTrack
         ? ['video/webm;codecs=vp9,opus', 'video/webm;codecs=vp8,opus', 'video/webm;codecs=vp9', 'video/webm']
         : ['video/webm;codecs=vp9', 'video/webm;codecs=vp8', 'video/webm'];
-      return list.find(m => MediaRecorder.isTypeSupported(m)) || '';
+      if (preferredFormat === 'mp4') {
+        const foundMp4 = mp4List.find(m => MediaRecorder.isTypeSupported(m));
+        if (foundMp4) return { mime: foundMp4, ext: 'mp4', fallback: false };
+        const fallbackWebm = webmList.find(m => MediaRecorder.isTypeSupported(m)) || '';
+        return { mime: fallbackWebm, ext: 'webm', fallback: true };
+      }
+      return { mime: webmList.find(m => MediaRecorder.isTypeSupported(m)) || '', ext: 'webm', fallback: false };
     }
 
     async function toggleRecording() {
@@ -1809,6 +2003,7 @@
       const fps = parseInt(document.getElementById('selFps').value, 10);
       const durationSetting = document.getElementById('selDuration').value;
       const syncAudio = document.getElementById('chkSyncAudioRec').checked;
+      const preferredFmt = document.getElementById('selFormat').value;
       const statusEl = document.getElementById('exportStatus');
 
       const stream = canvas.captureStream(fps);
@@ -1822,38 +2017,32 @@
           document.getElementById('btnAudioPlay').textContent = '⏸ Pausar';
         }
         const tracks = audioDestNode.stream.getAudioTracks();
-        if (tracks.length > 0) {
-          stream.addTrack(tracks[0]);
-          includesAudio = true;
-        }
+        if (tracks.length > 0) { stream.addTrack(tracks[0]); includesAudio = true; }
       }
 
-      const mimeType = pickSupportedMimeType(includesAudio);
+      const picked = pickSupportedMimeType(includesAudio, preferredFmt);
       recordedChunks = [];
       try {
         const opts = { videoBitsPerSecond: 10000000 };
-        if (mimeType) opts.mimeType = mimeType;
+        if (picked.mime) opts.mimeType = picked.mime;
         mediaRecorder = new MediaRecorder(stream, opts);
       } catch (err) {
         statusEl.textContent = `Erro ao iniciar gravação: ${err.message}`;
         return;
       }
 
-      mediaRecorder.ondataavailable = (e) => {
-        if (e.data && e.data.size > 0) recordedChunks.push(e.data);
-      };
+      mediaRecorder.ondataavailable = (e) => { if (e.data && e.data.size > 0) recordedChunks.push(e.data); };
       mediaRecorder.onstop = () => {
-        const blob = new Blob(recordedChunks, { type: mimeType || 'video/webm' });
+        const blob = new Blob(recordedChunks, { type: picked.mime || `video/${picked.ext}` });
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
         const ts = new Date().toISOString().replace(/[:.]/g, '-').slice(0, 19);
         a.href = url;
-        a.download = `fefo_${animMode}_${document.getElementById('selRes').value}_${ts}.webm`;
-        document.body.appendChild(a);
-        a.click();
-        a.remove();
+        a.download = `fefo_${animMode}_${document.getElementById('selRes').value}_${ts}.${picked.ext}`;
+        document.body.appendChild(a); a.click(); a.remove();
         setTimeout(() => URL.revokeObjectURL(url), 5000);
-        statusEl.textContent = `✓ Vídeo baixado (${(blob.size / (1024 * 1024)).toFixed(2)} MB).`;
+        const note = picked.fallback ? ' (MP4 nativo indisponível neste navegador, salvo em .webm)' : '';
+        statusEl.textContent = `✓ Vídeo .${picked.ext} baixado (${(blob.size / (1024 * 1024)).toFixed(2)} MB)${note}.`;
       };
 
       isRecording = true;
@@ -1861,9 +2050,9 @@
       mediaRecorder.start(250);
       const btn = document.getElementById('btnRecord');
       btn.classList.add('recording');
-      btn.textContent = '⏹ Parar e Baixar Vídeo (.webm)';
+      btn.textContent = '⏹ Parar e Baixar Vídeo';
       document.getElementById('recPill').classList.add('active');
-      statusEl.textContent = `Gravando ${document.getElementById('selRes').value} @ ${fps} FPS...`;
+      statusEl.textContent = `Gravando ${document.getElementById('selRes').value} @ ${fps} FPS (.${picked.ext})...`;
 
       recordTimerHandle = setInterval(() => {
         document.getElementById('recTimer').textContent = `REC ${formatTime((performance.now() - recordStartTime) / 1000)}`;
@@ -1881,7 +2070,7 @@
       clearTimeout(autoStopTimer);
       const btn = document.getElementById('btnRecord');
       btn.classList.remove('recording');
-      btn.textContent = '🔴 Gravar Vídeo (.webm)';
+      btn.textContent = '🔴 Gravar Vídeo';
       document.getElementById('recPill').classList.remove('active');
       if (mediaRecorder && mediaRecorder.state !== 'inactive') mediaRecorder.stop();
     }
@@ -1898,9 +2087,7 @@
           const ts = new Date().toISOString().replace(/[:.]/g, '-').slice(0, 19);
           a.href = url;
           a.download = `fefo_${animMode}_expr${String(selectedExprId).padStart(2, '0')}_${ts}.png`;
-          document.body.appendChild(a);
-          a.click();
-          a.remove();
+          document.body.appendChild(a); a.click(); a.remove();
           setTimeout(() => URL.revokeObjectURL(url), 3000);
           document.getElementById('exportStatus').textContent = '✓ Frame PNG salvo!';
         }, 'image/png');
