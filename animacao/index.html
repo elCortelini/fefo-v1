@@ -960,11 +960,33 @@
     ];
 
     const PART_KEYS = Object.keys(PIVOTS);
+    const VARIATION_KEYS = [
+      'pata_dianteira_esquerda_levantando',
+      'pata_dianteira_esquerda_acenando_1',
+      'pata_dianteira_esquerda_acenando_2',
+      'pata_dianteira_esquerda_acenando_3',
+      'pata_dianteira_esquerda_sentada',
+      'pata_dianteira_direita_sentada',
+      'pata_traseira_esquerda_sentada',
+      'pata_traseira_direita_sentada',
+      'rabo_sentado_1',
+      'rabo_sentado_2',
+      'pata_dianteira_esquerda_dormindo',
+      'pata_dianteira_direita_dormindo',
+      'pata_traseira_esquerda_dormindo',
+      'pata_traseira_direita_dormindo',
+      'rabo_dormindo',
+      'orelha_esquerda_relaxada',
+      'orelha_direita_relaxada'
+    ];
     const partImages = {};
+    const partVariations = {};
     const exprImages = {};
     let exprList = [];
     let partsLoaded = 0;
+    let variationsLoaded = 0;
     let exprsLoaded = 0;
+    let modeEnteredAt = performance.now();
 
     const canvas = document.getElementById('stageCanvas');
     const ctx = canvas.getContext('2d', { alpha: true });
@@ -1031,11 +1053,11 @@
     function updateLoadBadge() {
       const el = document.getElementById('loadStatus');
       const totalE = exprList.length || 17;
-      if (partsLoaded >= PART_KEYS.length && exprsLoaded >= totalE) {
-        el.textContent = `✓ Pronto (${PART_KEYS.length} peças • ${exprsLoaded} visores)`;
+      if (partsLoaded >= PART_KEYS.length && variationsLoaded >= VARIATION_KEYS.length && exprsLoaded >= totalE) {
+        el.textContent = `✓ Pronto (${PART_KEYS.length} peças + ${VARIATION_KEYS.length} variações • ${exprsLoaded} visores)`;
         el.style.color = 'var(--green-accent)';
       } else {
-        el.textContent = `Carregando ${partsLoaded}/${PART_KEYS.length} • ${exprsLoaded}/${totalE}`;
+        el.textContent = `Carregando ${partsLoaded}/${PART_KEYS.length} • ${variationsLoaded}/${VARIATION_KEYS.length} • ${exprsLoaded}/${totalE}`;
       }
     }
 
@@ -1137,6 +1159,13 @@
         img.src = `assets/pecas/${key}.png`;
         partImages[key] = img;
       });
+      VARIATION_KEYS.forEach(vKey => {
+        const img = new Image();
+        img.onload = () => { variationsLoaded++; updateLoadBadge(); };
+        img.onerror = () => { variationsLoaded++; updateLoadBadge(); };
+        img.src = `assets/pecas/variacoes/${vKey}.png`;
+        partVariations[vKey] = img;
+      });
       try {
         const resp = await fetch('assets/expressoes/manifest.json');
         if (resp.ok) {
@@ -1155,6 +1184,7 @@
     }
 
     function setAnimMode(mode, skipAutoExpr = false) {
+      if (animMode !== mode) modeEnteredAt = performance.now();
       animMode = mode;
       isManual = false;
       MOVEMENTS.forEach(mv => {
@@ -1788,31 +1818,26 @@
         t.earLRot = walk * 6 * amp; t.earRRot = -walk * 6 * amp; t.shadowScale = 0.95;
       } else if (animMode === 'sit') {
         const breath = Math.sin(scaledTime * 2.2);
-        t.rootRot = 23; t.rootY = 16 + breath * 2.5 * amp;
+        t.rootRot = 16; t.rootY = 16 + breath * 2.2 * amp;
         t.rootScaleX = 1.03 + breath * 0.015 * amp; t.rootScaleY = 0.96 - breath * 0.015 * amp;
-        t.headRot = -19 + Math.sin(scaledTime * 1.6) * 2.5 * amp;
-        t.legFLRot = -21; t.txFL = 0.004; t.tyFL = -0.004;
-        t.legFRRot = -23; t.txFR = 0.004; t.tyFR = -0.004;
-        t.legRLRot = 20;  t.txRL = -0.012; t.tyRL = 0.004;
-        t.legRRRot = 18;  t.txRR = -0.010; t.tyRR = 0.004;
-        t.tailRot = -12 + Math.sin(scaledTime * 2.3) * 8 * amp;
-        t.txTail = -0.018; t.tyTail = -0.010;
+        t.headRot = -14 + Math.sin(scaledTime * 1.6) * 2.5 * amp;
+        t.legFLRot = -14; t.legFRRot = -15;
+        t.legRLRot = -8;  t.legRRRot = -8;
+        t.tailRot = -12 + Math.sin(scaledTime * 2.3) * 6 * amp;
         t.earLRot = 4 + Math.sin(scaledTime * 2.2) * 3 * amp; t.earRRot = -4 - Math.sin(scaledTime * 2.2) * 3 * amp;
-        t.shadowScale = 1.08;
+        t.shadowScale = 1.1;
       } else if (animMode === 'wave') {
         const breath = Math.sin(scaledTime * 2.4);
         const waveOsc = Math.sin(scaledTime * 7.2);
-        t.rootRot = 23; t.rootY = 16 + breath * 2.5 * amp;
+        t.rootRot = 16; t.rootY = 16 + breath * 2.2 * amp;
         t.rootScaleX = 1.03; t.rootScaleY = 0.96;
-        t.headRot = -17 + Math.sin(scaledTime * 3.6) * 4 * amp;
-        t.legFLRot = 80 + waveOsc * 15 * amp; t.txFL = 0.008; t.tyFL = -0.008;
-        t.legFRRot = -23; t.txFR = 0.004; t.tyFR = -0.004;
-        t.legRLRot = 20;  t.txRL = -0.012; t.tyRL = 0.004;
-        t.legRRRot = 18;  t.txRR = -0.010; t.tyRR = 0.004;
-        t.tailRot = -10 + Math.sin(scaledTime * 5.2) * 12 * amp;
-        t.txTail = -0.018; t.tyTail = -0.010;
-        t.earLRot = 9 + waveOsc * 4 * amp; t.earRRot = -7 - waveOsc * 3 * amp;
-        t.shadowScale = 1.08;
+        t.headRot = -12 + Math.sin(scaledTime * 3.6) * 3.5 * amp;
+        t.legFLRot = waveOsc * 6 * amp;
+        t.legFRRot = -15;
+        t.legRLRot = -8;  t.legRRRot = -8;
+        t.tailRot = -10 + Math.sin(scaledTime * 3.8) * 7 * amp;
+        t.earLRot = 8 + waveOsc * 3.5 * amp; t.earRRot = -6 - waveOsc * 2.5 * amp;
+        t.shadowScale = 1.1;
       } else if (animMode === 'jump') {
         const jumpCycle = Math.sin(beatPhase * 0.6);
         if (jumpCycle < -0.2) {
@@ -1823,7 +1848,7 @@
           t.rootY = -jumpCycle * 50 * amp; t.shadowScale = Math.max(0.55, 1 - jumpCycle * 0.45 * amp);
         }
         t.headRot = Math.sin(scaledTime * 2) * 5 * amp; t.tailRot = 15 * amp;
-        t.legFLRot = 16 * amp; t.legFRRot = -12 * amp; t.earLRot = 10 * amp; t.earRRot = -10 * amp;
+        t.legFLRot = 8 * amp; t.legFRRot = -12 * amp; t.earLRot = 10 * amp; t.earRRot = -10 * amp;
       } else if (animMode === 'curious') {
         const slow = scaledTime * 2;
         t.rootY = Math.sin(slow * 1.5) * 2 * amp;
@@ -1833,12 +1858,12 @@
         t.earRRot = -t.earLRot * 0.5;
       } else if (animMode === 'sleep') {
         const br = Math.sin(scaledTime * 1.3);
-        t.rootRot = 8; t.rootY = 22 + br * 3 * amp;
-        t.rootScaleX = 1.04 + br * 0.025 * amp; t.rootScaleY = 0.94 - br * 0.025 * amp;
-        t.headRot = -11 + br * 2 * amp;
-        t.legFLRot = -20; t.legFRRot = -20; t.legRLRot = 22; t.legRRRot = 20;
-        t.txRL = -0.008; t.txRR = -0.008; t.tailRot = -6 + br * 4 * amp;
-        t.earLRot = 10; t.earRRot = -10; t.shadowScale = 1.16;
+        t.rootRot = 5; t.rootY = 44 + br * 2.6 * amp;
+        t.rootScaleX = 1.04 + br * 0.022 * amp; t.rootScaleY = 0.94 - br * 0.022 * amp;
+        t.headRot = -6 + br * 2 * amp;
+        t.legFLRot = 0; t.legFRRot = 0; t.legRLRot = 0; t.legRRRot = 0;
+        t.tailRot = -4 + br * 3 * amp;
+        t.earLRot = 4 + br * 1.5 * amp; t.earRRot = -4 - br * 1.5 * amp; t.shadowScale = 1.22;
       } else if (animMode === 'sing') {
         const beat = Math.sin(beatPhase);
         const sway = Math.sin(beatPhase * 0.5);
@@ -1853,7 +1878,7 @@
         t.rootY = -hop * 28 * amp;
         t.rootScaleY = 1 + (hop - 0.4) * 0.14 * amp; t.rootScaleX = 1 - (hop - 0.4) * 0.07 * amp;
         t.rootRot = Math.sin(beatPhase * 0.7) * 5 * amp; t.headRot = -Math.sin(beatPhase * 0.7) * 6 * amp;
-        t.legFLRot = 30 + fast * 15 * amp; t.legFRRot = 18 - fast * 12 * amp;
+        t.legFLRot = 4 + fast * 10 * amp; t.legFRRot = 18 - fast * 12 * amp;
         t.legRLRot = -fast * 12 * amp; t.legRRRot = fast * 12 * amp;
         t.tailRot = fast * 24 * amp; t.earLRot = fast * 13 * amp; t.earRRot = -fast * 13 * amp;
         t.shadowScale = Math.max(0.7, 1 - hop * 0.28 * amp);
@@ -1884,6 +1909,46 @@
     let scaledTime = 0;
     let walkScroll = 0;
     let lastCaptionKey = '';
+
+    function getActivePartImage(slotKey, now, beatPhase, scaledTime) {
+      const useVar = (vKey) => {
+        const vImg = partVariations[vKey];
+        return (vImg && vImg.complete && vImg.naturalWidth > 0) ? vImg : partImages[slotKey];
+      };
+      if (isManual) return partImages[slotKey];
+
+      if (animMode === 'wave') {
+        if (slotKey === 'pata_dianteira_esquerda') {
+          if (now - modeEnteredAt < 180) return useVar('pata_dianteira_esquerda_levantando');
+          const w = Math.sin(scaledTime * 7.2);
+          if (w < -0.35) return useVar('pata_dianteira_esquerda_acenando_1');
+          if (w > 0.35)  return useVar('pata_dianteira_esquerda_acenando_3');
+          return useVar('pata_dianteira_esquerda_acenando_2');
+        }
+        if (slotKey === 'pata_dianteira_direita') return useVar('pata_dianteira_direita_sentada');
+        if (slotKey === 'pata_traseira_esquerda') return useVar('pata_traseira_esquerda_sentada');
+        if (slotKey === 'pata_traseira_direita')  return useVar('pata_traseira_direita_sentada');
+        if (slotKey === 'rabo') return Math.sin(scaledTime * 3.8) >= 0 ? useVar('rabo_sentado_1') : useVar('rabo_sentado_2');
+      } else if (animMode === 'sit') {
+        if (slotKey === 'pata_dianteira_esquerda') return useVar('pata_dianteira_esquerda_sentada');
+        if (slotKey === 'pata_dianteira_direita')  return useVar('pata_dianteira_direita_sentada');
+        if (slotKey === 'pata_traseira_esquerda')  return useVar('pata_traseira_esquerda_sentada');
+        if (slotKey === 'pata_traseira_direita')   return useVar('pata_traseira_direita_sentada');
+        if (slotKey === 'rabo') return Math.sin(scaledTime * 2.1) >= 0 ? useVar('rabo_sentado_1') : useVar('rabo_sentado_2');
+      } else if (animMode === 'sleep') {
+        if (slotKey === 'pata_dianteira_esquerda') return useVar('pata_dianteira_esquerda_dormindo');
+        if (slotKey === 'pata_dianteira_direita')  return useVar('pata_dianteira_direita_dormindo');
+        if (slotKey === 'pata_traseira_esquerda')  return useVar('pata_traseira_esquerda_dormindo');
+        if (slotKey === 'pata_traseira_direita')   return useVar('pata_traseira_direita_dormindo');
+        if (slotKey === 'rabo')                    return useVar('rabo_dormindo');
+        if (slotKey === 'orelha_esquerda')         return useVar('orelha_esquerda_relaxada');
+        if (slotKey === 'orelha_direita')          return useVar('orelha_direita_relaxada');
+      } else if (animMode === 'celebrate' || (animMode === 'jump' && Math.sin(beatPhase * 0.6) > 0.15)) {
+        if (slotKey === 'pata_dianteira_esquerda') return useVar('pata_dianteira_esquerda_levantando');
+      }
+
+      return partImages[slotKey];
+    }
 
     function render(now) {
       const dt = Math.min(0.05, Math.max(0, (now - lastFrameTime) / 1000));
@@ -1919,7 +1984,7 @@
         ctx.save();
         ctx.translate(cxFlip, 0); ctx.scale(facingDir, 1); ctx.translate(-cxFlip, 0);
         applyBodyTransform(geom, smoothState);
-        drawPart(partImages[key], geom, key, rot, tx, ty);
+        drawPart(getActivePartImage(key, now, beatPhase, scaledTime), geom, key, rot, tx, ty);
         ctx.restore();
       };
       const drawHeadChild = (img, pivotKey, rot) => {
@@ -1936,11 +2001,11 @@
       drawBodyChild('rabo', smoothState.tailRot, smoothState.txTail, smoothState.tyTail);
       drawBodyChild('corpo', 0);
       drawBodyChild('pata_traseira_esquerda', smoothState.legRLRot, smoothState.txRL, smoothState.tyRL);
-      drawHeadChild(partImages.orelha_direita, 'orelha_direita', smoothState.earRRot);
+      drawHeadChild(getActivePartImage('orelha_direita', now, beatPhase, scaledTime), 'orelha_direita', smoothState.earRRot);
       drawHeadChild(visorImg, 'visor_face', 0);
       drawHeadChild(partImages.cabeca, 'cabeca', 0);
       drawBodyChild('pata_dianteira_esquerda', smoothState.legFLRot, smoothState.txFL, smoothState.tyFL);
-      drawHeadChild(partImages.orelha_esquerda, 'orelha_esquerda', smoothState.earLRot);
+      drawHeadChild(getActivePartImage('orelha_esquerda', now, beatPhase, scaledTime), 'orelha_esquerda', smoothState.earLRot);
 
       if (typeof FefoScenarios !== 'undefined' && FefoScenarios.isScenarioId(bgMode)) {
         FefoScenarios.drawInFrontOfFefo(ctx, geom, bgMode, scenState);
