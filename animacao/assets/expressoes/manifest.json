@@ -1,0 +1,92 @@
+[
+  {
+    "id": 1,
+    "arquivo": "01_feliz_normal.png",
+    "nome": "Feliz / Padrão",
+    "descricao": "Olhos kawaii com brilho estrelado e boquinha :3 (alinhado à referência visor_face.png)."
+  },
+  {
+    "id": 2,
+    "arquivo": "02_calmo_olhos_fechados.png",
+    "nome": "Calmo / Contente",
+    "descricao": "Olhos fechados relaxados em arco para baixo (∪ ∪) e boquinha :3."
+  },
+  {
+    "id": 3,
+    "arquivo": "03_sorrindo_alegre.png",
+    "nome": "Sorrindo Alegre",
+    "descricao": "Olhos fechados sorridentes em arco para cima (∩ ∩) e boquinha :3."
+  },
+  {
+    "id": 4,
+    "arquivo": "04_piscadela_suave.png",
+    "nome": "Piscadela Suave",
+    "descricao": "Olho esquerdo fechado em traço gentil, olho direito kawaii aberto."
+  },
+  {
+    "id": 5,
+    "arquivo": "05_piscadela_lingua.png",
+    "nome": "Piscadela Travessa",
+    "descricao": "Piscadela > no olho esquerdo com linguinha rosa de fora."
+  },
+  {
+    "id": 6,
+    "arquivo": "06_bravo_emburrado.png",
+    "nome": "Bravo / Emburrado",
+    "descricao": "Sobrancelhas grossas franzidas, olhos atentos e boquinha emburrada ^."
+  },
+  {
+    "id": 7,
+    "arquivo": "07_muito_bravo_rugindo.png",
+    "nome": "Muito Bravo / Rugindo",
+    "descricao": "Olhos estreitos em fúria, sinal anime, veia e boca rugindo com presinha."
+  },
+  {
+    "id": 8,
+    "arquivo": "08_triste_chorando.png",
+    "nome": "Triste / Chorando",
+    "descricao": "Olhos marejados com lágrimas azuis brilhantes e boquinha triste."
+  },
+  {
+    "id": 9,
+    "arquivo": "09_muito_feliz_bochechas.png",
+    "nome": "Muito Feliz / Bochechas",
+    "descricao": "Olhos ∩ ∩, bochechas rosadas e sorriso largo com covinhas."
+  },
+  {
+    "id": 10,
+    "arquivo": "10_dormindo_zzz.png",
+    "nome": "Dormindo / Soneca",
+    "descricao": "Olhos fechados ∪ ∪, indicador ..ZZ e boquinha relaxada com dentinho."
+  },
+  {
+    "id": 11,
+    "arquivo": "11_rindo_gargalhando.png",
+    "nome": "Rindo / Gargalhando",
+    "descricao": "Olhos > < apertados de rir e boca aberta feliz."
+  },
+  {
+    "id": 12,
+    "arquivo": "12_cantando_musica.png",
+    "nome": "Cantando / Música",
+    "descricao": "Olhos brilhantes, boca cantando e pauta musical fluida dentro do visor."
+  },
+  {
+    "id": 13,
+    "arquivo": "13_curioso_dentinho.png",
+    "nome": "Curioso / Dentinho",
+    "descricao": "Olhos abertos curiosos e boquinha ondulada com presinha."
+  },
+  {
+    "id": 14,
+    "arquivo": "14_apaixonado_coracoes.png",
+    "nome": "Apaixonado / Corações",
+    "descricao": "Olhos de coração brilhantes com contorno halo, blush e dentinho."
+  },
+  {
+    "id": 15,
+    "arquivo": "15_tonto_espiral.png",
+    "nome": "Tonto / Espiral",
+    "descricao": "Olhos em espiral nítida e boquinha trêmula com presinha."
+  }
+]
