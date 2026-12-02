@@ -245,7 +245,7 @@
       height: auto;
       display: block;
       cursor: grab;
-      touch-action: pan-y;
+      touch-action: none;
     }
 
     #stageCanvas:active { cursor: grabbing; }
@@ -637,7 +637,7 @@
         <div id="stageWrap" class="stage-wrap">
           <canvas id="stageCanvas" width="1920" height="1080"></canvas>
           <div id="stageCaption" class="stage-caption">🎵 Dança Musical • #01 Feliz / Padrão</div>
-          <div class="stage-hint">👆 Toque no FEFO para carinho ou arraste para os lados</div>
+          <div class="stage-hint">👆 Toque no FEFO para carinho ou arraste livremente pela tela</div>
           <div id="recPill" class="rec-pill">
             <span class="rec-dot"></span>
             <span id="recTimer">REC 00:00</span>
@@ -666,7 +666,7 @@
               <button id="btnFlip" class="btn-sm" type="button" onclick="toggleFacing()" style="flex: 1;">↔️ Virar Lado (⬅️)</button>
               <button class="btn-sm" type="button" onclick="resetPosition()">🎯 Centralizar</button>
             </div>
-            <input type="range" id="slScale" min="70" max="135" value="100" oninput="updateScaleMult(this.value)" class="slider" aria-label="Tamanho do FEFO no cenário">
+            <input type="range" id="slScale" min="40" max="160" value="100" oninput="updateScaleMult(this.value)" class="slider" aria-label="Tamanho do FEFO no cenário">
           </div>
         </div>
 
@@ -994,7 +994,8 @@
     let lipThreshold = 0.16;
 
     let facingDir = 1; // 1 = left (default), -1 = right
-    let fefoOffsetX = 0; // -0.38 .. +0.38 of canvas width
+    let fefoOffsetX = 0; // -0.46 .. +0.46 of canvas width
+    let fefoOffsetY = 0; // -0.68 .. +0.22 of canvas height
     let fefoScaleMult = 1.0;
     let petTimer = 0;
     let transitionAlpha = 0;
@@ -1237,6 +1238,7 @@
 
     function resetPosition() {
       fefoOffsetX = 0;
+      fefoOffsetY = 0;
       fefoScaleMult = 1.0;
       facingDir = 1;
       document.getElementById('slScale').value = 100;
@@ -1320,16 +1322,20 @@
       }
     }
 
-    // Direct Pointer Interaction (Tap/Pet + Horizontal Drag)
+    // Direct Pointer Interaction (Tap/Pet + Free 2D Drag X/Y)
     let pointerDown = false;
     let pointerStartX = 0;
-    let pointerStartOffset = 0;
+    let pointerStartY = 0;
+    let pointerStartOffsetX = 0;
+    let pointerStartOffsetY = 0;
     let pointerMoved = 0;
 
     canvas.addEventListener('pointerdown', (e) => {
       pointerDown = true;
       pointerStartX = e.clientX;
-      pointerStartOffset = fefoOffsetX;
+      pointerStartY = e.clientY;
+      pointerStartOffsetX = fefoOffsetX;
+      pointerStartOffsetY = fefoOffsetY;
       pointerMoved = 0;
       canvas.setPointerCapture && canvas.setPointerCapture(e.pointerId);
     });
@@ -1338,11 +1344,15 @@
       if (!pointerDown) return;
       const rect = canvas.getBoundingClientRect();
       const dx = e.clientX - pointerStartX;
-      pointerMoved = Math.max(pointerMoved, Math.abs(dx));
-      if (pointerMoved > 8 && rect.width > 0) {
-        fefoOffsetX = Math.max(-0.38, Math.min(0.38, pointerStartOffset + dx / rect.width));
+      const dy = e.clientY - pointerStartY;
+      pointerMoved = Math.max(pointerMoved, Math.hypot(dx, dy));
+      if (pointerMoved > 6 && rect.width > 0 && rect.height > 0) {
+        fefoOffsetX = Math.max(-0.46, Math.min(0.46, pointerStartOffsetX + dx / rect.width));
+        fefoOffsetY = Math.max(-0.68, Math.min(0.22, pointerStartOffsetY + dy / rect.height));
       }
     });
+
+    canvas.addEventListener('pointercancel', () => { pointerDown = false; });
 
     canvas.addEventListener('pointerup', (e) => {
       if (!pointerDown) return;
@@ -1513,7 +1523,7 @@
 
     function addCurrentToTimeline() {
       const dur = Math.max(1, Math.min(60, parseInt(document.getElementById('txtSceneDur').value, 10) || 4));
-      timeline.push({ move: animMode, scen: bgMode, tod: timeOfDay, expr: selectedExprId, bpm, facing: facingDir, duration: dur });
+      timeline.push({ move: animMode, scen: bgMode, tod: timeOfDay, expr: selectedExprId, bpm, facing: facingDir, offsetX: fefoOffsetX, offsetY: fefoOffsetY, scale: fefoScaleMult, duration: dur });
       renderTimelineUI();
     }
 
@@ -1554,6 +1564,11 @@
       selectExpression(sc.expr);
       setBpm(sc.bpm || 125);
       facingDir = sc.facing || 1;
+      fefoOffsetX = sc.offsetX || 0;
+      fefoOffsetY = sc.offsetY || 0;
+      fefoScaleMult = sc.scale || 1.0;
+      document.getElementById('slScale').value = Math.round(fefoScaleMult * 100);
+      document.getElementById('txtScale').textContent = `${fefoScaleMult.toFixed(2)}×`;
       document.getElementById('btnFlip').textContent = facingDir === 1 ? '↔️ Virar Lado (⬅️)' : '↔️ Virar Lado (➡️)';
     }
 
@@ -1609,14 +1624,14 @@
       const isWorld = typeof FefoScenarios !== 'undefined' && FefoScenarios.isScenarioId(bgMode);
       if (isWorld) {
         const side = Math.min(w * 0.56, h * 0.48) * fefoScaleMult;
-        const groundY = h * 0.88;
+        const groundY = h * 0.88 + fefoOffsetY * h;
         const ox = (w - side) / 2 + fefoOffsetX * w;
         const oy = groundY - 0.77 * side;
         return { w, h, side, ox, oy, groundY };
       }
       const side = Math.min(w, h) * 0.86 * fefoScaleMult;
       const ox = (w - side) / 2 + fefoOffsetX * w;
-      const oy = (h - side) / 2;
+      const oy = (h - side) / 2 + fefoOffsetY * h;
       const groundY = oy + 0.77 * side;
       return { w, h, side, ox, oy, groundY };
     }
