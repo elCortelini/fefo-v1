@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="galaxy">
+<head>
+  <meta charset="UTF-8">
+  <script>
+    if (location.protocol === 'http:' && !['localhost', '127.0.0.1'].includes(location.hostname)) {
+      location.replace(`https://${location.host}${location.pathname}${location.search}${location.hash}`);
+    }
+  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FEFO • Estúdio de Clipes Musicais</title>
+  <meta name="description" content="Crie videoclipes musicais do FEFO com linha do tempo sincronizada, câmera animada, transição Dia/Tarde/Noite, crianças e exportação de vídeo.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <script>
+    (function () {
+      try {
+        var savedTheme = localStorage.getItem('fefo-theme');
+        if (savedTheme) document.documentElement.setAttribute('data-theme', savedTheme);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="studio-shell">
+    <!-- BARRA SUPERIOR -->
+    <header class="studio-header">
+      <div class="header-left">
+        <a href="../index.html" class="nav-pill">← Voltar ao Site</a>
+        <a href="../animacao/index.html" class="nav-pill">🎬 Animação Livre</a>
+        <div class="studio-title">
+          <span>🎞️ Estúdio de Clipes FEFO</span>
+        </div>
+        <input id="txtProjectTitle" type="text" class="project-name-input" aria-label="Nome do projeto" value="Novo Clipe FEFO">
+      </div>
+
+      <div class="header-right">
+        <button id="btnLoadPilot" type="button" class="nav-pill accent" title="Carregar roteiro piloto Dorme, Dorme, Meu Bem">🌙 Piloto: Dorme, Dorme</button>
+        <label class="nav-pill" title="Abrir arquivo de roteiro .json">
+          📂 Abrir .json
+          <input id="inpOpenJson" type="file" accept=".json,application/json" hidden>
+        </label>
+        <button id="btnSaveJson" type="button" class="nav-pill">💾 Salvar .json</button>
+        <button id="btnNewProj" type="button" class="nav-pill">🆕 Novo</button>
+        <select id="selAspect" class="field-select" style="width: auto; min-height: 38px;" aria-label="Formato do palco">
+          <option value="16:9">16:9 YouTube (1920×1080)</option>
+          <option value="9:16">9:16 Reels (1080×1920)</option>
+          <option value="1:1">1:1 Quadrado (1080×1080)</option>
+        </select>
+        <button id="btnOpenExport" type="button" class="cta-export">🎬 Exportar Vídeo</button>
+      </div>
+    </header>
+
+    <!-- ÁREA PRINCIPAL: PALCO + INSPETOR -->
+    <main class="studio-main">
+      <!-- PALCO -->
+      <section class="panel-card">
+        <div class="stage-toolbar">
+          <div class="transport-group">
+            <label class="btn-tool">
+              🎵 Carregar MP3/WAV
+              <input id="inpAudio" type="file" accept="audio/*" hidden>
+            </label>
+            <button id="btnAddActorAsset" type="button" class="btn-tool">👧 + Criança / Ator PNG</button>
+            <button id="btnAddPropAsset" type="button" class="btn-tool">✨ + Prop PNG</button>
+            <button id="btnEditLyrics" type="button" class="btn-tool">💬 Editar Letra</button>
+          </div>
+          <div class="transport-group">
+            <button id="btnCalmToggle" type="button" class="btn-tool active">🍃 Movimento Suave</button>
+            <button id="btnSnapPng" type="button" class="btn-tool">📸 Frame PNG</button>
+            <span id="assetStatus" class="status-pill" style="position: static;">Carregando peças...</span>
+          </div>
+        </div>
+
+        <div id="directorCheat" class="director-cheatsheet">
+          <strong>🎹 Diretor ao Vivo ligado!</strong> Dê Play e comande no teclado:
+          <strong>1..0</strong> Movimentos • <strong>Q/W/E/R/T</strong> Expressões (Feliz/Calmo/Sorrindo/Corações/Dormindo) • <strong>F</strong> Virar Lado • <strong>A/D</strong> Mover X • <strong>Z/X</strong> Close / Plano Aberto • <strong>N</strong> Anoitecer.
+        </div>
+
+        <div class="stage-wrap">
+          <canvas id="stageCanvas" width="1920" height="1080"></canvas>
+          <div class="stage-overlay-top">
+            <span id="stageStatusPill" class="status-pill">🛏️ Quarto Aconchegante • 00:00.0</span>
+            <span id="directorPill" class="director-pill">● DIRETOR AO VIVO</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- INSPETOR CONTEXTUAL -->
+      <aside class="panel-card inspector-panel" aria-label="Inspetor de propriedades">
+        <div class="insp-header">
+          <span id="inspTitle" class="insp-title">🎛️ Inspetor</span>
+          <div class="transport-group" id="inspActions"></div>
+        </div>
+        <div id="inspectorBody" style="display: flex; flex-direction: column; gap: 8px;"></div>
+      </aside>
+    </main>
+
+    <!-- LINHA DO TEMPO MULTI-FAIXAS -->
+    <section class="timeline-panel" aria-label="Linha do tempo do videoclipe">
+      <div class="transport-bar">
+        <div class="transport-group">
+          <button id="btnRewind" type="button" class="btn-tool" title="Voltar ao início">⏮</button>
+          <button id="btnPlay" type="button" class="btn-tool" style="min-width: 96px;">▶ Play</button>
+          <span id="timeReadout" class="time-readout">00:00.0 / 02:00.0</span>
+          <span id="audioNameBadge" class="status-pill" style="position: static; max-width: 240px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">Sem áudio</span>
+        </div>
+
+        <div class="transport-group">
+          <label class="btn-tool" style="gap: 6px;">
+            <span>BPM</span>
+            <input id="inpBpm" type="number" min="40" max="200" value="90" class="field-input" style="width: 58px; padding: 2px 5px;">
+          </label>
+          <button id="btnSubtitles" type="button" class="btn-tool">💬 Legenda no Vídeo: Off</button>
+          <button id="btnDirectorMode" type="button" class="btn-tool">🎹 Diretor ao Vivo</button>
+          <label class="btn-tool" style="gap: 6px;">
+            <span>Zoom</span>
+            <input id="slTimelineZoom" type="range" min="1" max="5" step="0.25" value="1.5" style="width: 80px;">
+          </label>
+        </div>
+      </div>
+
+      <div class="timeline-viewport">
+        <div class="track-headers">
+          <div class="track-header-spacer">🎵 Onda &amp; Tempo</div>
+          <div class="track-header"><span>🎨 Cenário</span><button type="button" class="btn-add-clip" data-add-track="scenarios" title="Adicionar cenário na agulha">+</button></div>
+          <div class="track-header"><span>🎥 Câmera</span><button type="button" class="btn-add-clip" data-add-track="camera" title="Adicionar movimento de câmera na agulha">+</button></div>
+          <div class="track-header"><span>🐱 FEFO</span><button type="button" class="btn-add-clip" data-add-track="fefo" title="Adicionar ação do FEFO na agulha">+</button></div>
+          <div class="track-header"><span>👧 Crianças</span><button type="button" class="btn-add-clip" data-add-track="actors" title="Adicionar personagem na agulha">+</button></div>
+          <div class="track-header"><span>✨ Props</span><button type="button" class="btn-add-clip" data-add-track="props" title="Adicionar objeto/prop na agulha">+</button></div>
+          <div class="track-header"><span>💬 Letra</span><button type="button" class="btn-add-clip" data-add-track="lyrics" title="Adicionar legenda/marcador na agulha">+</button></div>
+        </div>
+
+        <div id="timelineScroll" class="timeline-scroll">
+          <div id="timelineInner" class="timeline-canvas-inner">
+            <div id="rulerWaveBox" class="ruler-wave-box" title="Clique ou arraste para navegar no tempo da música">
+              <canvas id="rulerCanvas"></canvas>
+              <canvas id="waveCanvas"></canvas>
+            </div>
+            <div id="trackLanes" class="track-lanes">
+              <div class="track-lane" data-track="scenarios"></div>
+              <div class="track-lane" data-track="camera"></div>
+              <div class="track-lane" data-track="fefo"></div>
+              <div class="track-lane" data-track="actors"></div>
+              <div class="track-lane" data-track="props"></div>
+              <div class="track-lane" data-track="lyrics"></div>
+            </div>
+            <div id="playhead" class="playhead" style="left: 0px;"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- MODAL EXPORTAÇÃO DE VÍDEO -->
+  <dialog id="dlgExport" closedby="any" aria-labelledby="dlgExportTitle">
+    <div class="dialog-head">
+      <h1 id="dlgExportTitle">🎬 Exportar Videoclipe</h1>
+      <form method="dialog"><button class="btn-tool" value="cancel">✕</button></form>
+    </div>
+    <div class="grid-2">
+      <label class="insp-group">
+        <span class="insp-label">Resolução</span>
+        <select id="expRes" class="field-select">
+          <option value="1920x1080" selected>1920×1080 (16:9 Full HD)</option>
+          <option value="1280x720">1280×720 (16:9 Rápido)</option>
+          <option value="1080x1920">1080×1920 (9:16 Reels/Shorts)</option>
+          <option value="1080x1080">1080×1080 (1:1 Quadrado)</option>
+        </select>
+      </label>
+      <label class="insp-group">
+        <span class="insp-label">Formato &amp; FPS</span>
+        <div class="grid-2">
+          <select id="expFmt" class="field-select">
+            <option value="mp4" selected>MP4 (H.264)</option>
+            <option value="webm">WebM (VP9)</option>
+          </select>
+          <select id="expFps" class="field-select">
+            <option value="30" selected>30 FPS</option>
+            <option value="60">60 FPS</option>
+          </select>
+        </div>
+      </label>
+    </div>
+    <div class="insp-group">
+      <span class="insp-label">Trecho para Exportar (segundos)</span>
+      <div class="grid-2">
+        <input id="expStart" type="number" min="0" step="0.5" value="0" class="field-input" aria-label="Início em segundos">
+        <input id="expEnd" type="number" min="1" step="0.5" value="120" class="field-input" aria-label="Fim em segundos">
+      </div>
+    </div>
+    <div class="progress-track"><div id="expProgressFill" class="progress-fill"></div></div>
+    <div id="expStatusMsg" class="insp-label">Pronto para gravar em tempo real com o áudio sincronizado.</div>
+    <div class="dialog-actions">
+      <form method="dialog"><button type="button" id="btnCancelExport" class="btn-tool">Fechar</button></form>
+      <button type="button" id="btnStartExport" class="cta-export" autofocus>▶ Iniciar Gravação e Baixar</button>
+    </div>
+  </dialog>
+
+  <!-- MODAL EDITOR DE LETRA / LRC -->
+  <dialog id="dlgLyrics" closedby="any" aria-labelledby="dlgLyricsTitle">
+    <div class="dialog-head">
+      <h1 id="dlgLyricsTitle">💬 Letra &amp; Marcadores da Música</h1>
+      <form method="dialog"><button class="btn-tool" value="cancel">✕</button></form>
+    </div>
+    <p style="font-size: 12px; color: var(--text-muted);">
+      Cole linhas no formato <code>[mm:ss] Verso</code> (ex.: <code>[00:12] O sol se escondeu</code>) ou texto simples (será distribuído automaticamente na duração da música).
+    </p>
+    <textarea id="txtLyricsBulk" class="field-input" autofocus></textarea>
+    <div class="dialog-actions">
+      <form method="dialog"><button class="btn-tool" value="cancel">Cancelar</button></form>
+      <button id="btnApplyLyrics" type="button" class="cta-export">Aplicar na Timeline</button>
+    </div>
+  </dialog>
+
+  <!-- MODAL UPLOAD DE ATOR / PROP PNG -->
+  <dialog id="dlgAsset" closedby="any" aria-labelledby="dlgAssetTitle">
+    <div class="dialog-head">
+      <h1 id="dlgAssetTitle">➕ Adicionar Personagem ou Prop PNG</h1>
+      <form method="dialog"><button class="btn-tool" value="cancel">✕</button></form>
+    </div>
+    <div class="insp-group">
+      <span class="insp-label">Nome (ex.: Maria, João, Violão)</span>
+      <input id="txtAssetName" type="text" class="field-input" placeholder="Ex.: Criança Ana" autofocus>
+    </div>
+    <div class="insp-group">
+      <span class="insp-label">Selecionar imagem(ns) PNG com fundo transparente</span>
+      <input id="inpAssetFiles" type="file" accept="image/png,image/webp,image/*" multiple class="field-input">
+    </div>
+    <div id="assetHint" style="font-size: 11px; color: var(--text-muted);">
+      Se enviar várias imagens para um Personagem, cada arquivo vira uma Pose selecionável na timeline.
+    </div>
+    <div class="dialog-actions">
+      <form method="dialog"><button class="btn-tool" value="cancel">Cancelar</button></form>
+      <button id="btnSaveAsset" type="button" class="cta-export">Adicionar ao Projeto</button>
+    </div>
+  </dialog>
+
+  <script src="scenarios-pro.js"></script>
+  <script src="actors.js"></script>
+  <script src="pilot-dorme.js"></script>
+  <script src="studio.js"></script>
+</body>
+</html>
