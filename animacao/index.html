@@ -787,11 +787,12 @@
                 <div class="field">
                   <label for="selBg">Fundo</label>
                   <select id="selBg" onchange="updateBackground(this.value)">
-                    <option value="parque" selected>🌳 Parque com Árvores</option>
-                    <option value="pracinha">🛝 Pracinha com Brinquedos</option>
-                    <option value="sala_aula">🏫 Sala de Aula</option>
-                    <option value="quarto">🛏️ Quarto Infantil</option>
-                    <option value="via_carros">🚗 Via com Calçada e Carros</option>
+                    <option value="sala_de_aula">🖍️ Sala de Aula</option>
+                    <option value="parque" selected>🌳 Parque</option>
+                    <option value="floresta">🌲 Floresta</option>
+                    <option value="escola">🏫 Escola</option>
+                    <option value="quintal">🏡 Quintal</option>
+                    <option value="pracinha">🏘️ Pracinha</option>
                     <option value="stage">🌌 Palco FEFO (Galáxia)</option>
                     <option value="transparent">Transparente (Alpha)</option>
                     <option value="chroma">Chroma Verde (#00FF00)</option>
@@ -952,11 +953,11 @@
     ];
 
     const ROUTINES = [
-      { id: 'escola',   icon: '🏫', name: 'Hora da Escola',  scen: 'sala_aula',  tod: 'dia',   move: 'wave',   expr: 4,  phrase: 'Olá amigos! Vamos aprender com calma.', voice: '../repository/voice_fefo_dataset/respeitarcolegas.wav' },
-      { id: 'dormir',   icon: '🛏️', name: 'Hora de Dormir',  scen: 'quarto',     tod: 'noite', move: 'sleep',  expr: 10, phrase: 'Boa noite! Respirando bem devagar...',    voice: '../repository/voice_fefo_dataset/respirefundo.wav' },
-      { id: 'passeio',  icon: '🚗', name: 'Passeio Seguro',  scen: 'via_carros', tod: 'dia',   move: 'waddle', expr: 3,  phrase: 'Caminhando na calçada com segurança!',   voice: '../repository/voice_fefo_dataset/vamosfazerjuntos.wav' },
-      { id: 'brincar',  icon: '🛝', name: 'Hora de Brincar', scen: 'pracinha',   tod: 'tarde', move: 'jump',   expr: 11, phrase: 'Que alegria brincar na pracinha!',        voice: '../repository/voice_fefo_dataset/ficofelizporvc.wav' },
-      { id: 'acalmar',  icon: '🌳', name: 'Pausa Sensorial', scen: 'parque',     tod: 'tarde', move: 'sit',    expr: 2,  phrase: 'Respire fundo... está tudo tranquilo.',   voice: '../repository/voice_fefo_dataset/respirefundo.wav' }
+      { id: 'escola',   icon: '🖍️', name: 'Hora da Aula',    scen: 'sala_de_aula', tod: 'dia',   move: 'wave',   expr: 4,  phrase: 'Olá amigos! Vamos aprender com calma.',   voice: '../repository/voice_fefo_dataset/respeitarcolegas.wav' },
+      { id: 'dormir',   icon: '🌙', name: 'Hora de Descansar', scen: 'quintal',    tod: 'noite', move: 'sleep',  expr: 10, phrase: 'Boa noite! Descansando sob as estrelas...', voice: '../repository/voice_fefo_dataset/respirefundo.wav' },
+      { id: 'recreio',  icon: '🏫', name: 'Hora do Recreio', scen: 'escola',       tod: 'dia',   move: 'jump',   expr: 11, phrase: 'Hora do recreio! Vamos brincar juntos!',   voice: '../repository/voice_fefo_dataset/ficofelizporvc.wav' },
+      { id: 'passeio',  icon: '🏘️', name: 'Passeio Seguro',  scen: 'pracinha',     tod: 'tarde', move: 'waddle', expr: 3,  phrase: 'Passeando com calma pela pracinha!',       voice: '../repository/voice_fefo_dataset/vamosfazerjuntos.wav' },
+      { id: 'acalmar',  icon: '🌲', name: 'Pausa Sensorial', scen: 'floresta',     tod: 'dia',   move: 'sit',    expr: 2,  phrase: 'Respire fundo na natureza... tudo tranquilo.', voice: '../repository/voice_fefo_dataset/respirefundo.wav' }
     ];
 
     const PART_KEYS = Object.keys(PIVOTS);
@@ -1518,10 +1519,10 @@
 
     function loadExampleTimeline() {
       timeline = [
-        { move: 'wave',      scen: 'parque',     tod: 'dia',   expr: 4,  bpm: 120, facing: 1,  duration: 3 },
-        { move: 'waddle',    scen: 'via_carros', tod: 'dia',   expr: 3,  bpm: 125, facing: 1,  duration: 4 },
-        { move: 'sing',      scen: 'pracinha',   tod: 'tarde', expr: 12, bpm: 130, facing: 1,  duration: 4 },
-        { move: 'celebrate', scen: 'quarto',     tod: 'noite', expr: 9,  bpm: 140, facing: -1, duration: 3 }
+        { move: 'wave',      scen: 'sala_de_aula', tod: 'dia',   expr: 4,  bpm: 120, facing: 1,  duration: 3 },
+        { move: 'waddle',    scen: 'parque',       tod: 'dia',   expr: 3,  bpm: 125, facing: 1,  duration: 4 },
+        { move: 'sing',      scen: 'pracinha',     tod: 'tarde', expr: 12, bpm: 130, facing: 1,  duration: 4 },
+        { move: 'celebrate', scen: 'quintal',      tod: 'noite', expr: 9,  bpm: 140, facing: -1, duration: 3 }
       ];
       renderTimelineUI();
     }
