@@ -4,6 +4,7 @@
 
   const Scenarios = window.FefoStudioScenarios;
   const Actors = window.FefoStudioActors;
+  const Subtitles = window.FefoStudioSubtitles;
 
   const canvas = document.getElementById('stageCanvas');
   const ctx = canvas.getContext('2d', { alpha: true });
@@ -169,7 +170,10 @@
       duration: 60,
       bpm: 120,
       calmMotion: true,
-      showSubtitles: false,
+      showSubtitles: true,
+      subtitleStyle: 'star_bounce',
+      subtitlePos: 'bottom',
+      subtitleSize: 'md',
       aspect: '16:9',
       audioUrl: '',
       audioName: 'Sem áudio',
@@ -194,13 +198,17 @@
     isPlaying = false;
     selected = project.tracks.fefo[0] ? { track: 'fefo', id: project.tracks.fefo[0].id } : null;
 
+    if (project.showSubtitles == null) project.showSubtitles = true;
+    project.subtitleStyle = project.subtitleStyle || 'star_bounce';
+    project.subtitlePos = project.subtitlePos || 'bottom';
+    project.subtitleSize = project.subtitleSize || 'md';
+
     document.getElementById('txtProjectTitle').value = project.title || 'Novo Clipe FEFO';
     document.getElementById('inpBpm').value = project.bpm || 120;
     document.getElementById('selAspect').value = project.aspect || '16:9';
     updateCanvasAspect(project.aspect || '16:9');
     document.getElementById('btnCalmToggle').classList.toggle('active', Boolean(project.calmMotion));
-    document.getElementById('btnSubtitles').classList.toggle('active', Boolean(project.showSubtitles));
-    document.getElementById('btnSubtitles').textContent = project.showSubtitles ? '💬 Legenda no Vídeo: On' : '💬 Legenda no Vídeo: Off';
+    syncSubtitleControlsUI();
     document.getElementById('expEnd').value = project.duration;
 
     if (project.audioUrl) {
@@ -454,28 +462,16 @@
       }
     }
 
-    // 6. Legenda opcional sincronizada
-    if (project.showSubtitles) {
+    // 6. Legenda animada sincronizada
+    if (project.showSubtitles && Subtitles) {
       const ly = getActiveBlock('lyrics', t);
       if (ly && ly.text) {
-        const u = h / 1080;
-        ctx.save();
-        ctx.font = `800 ${Math.round(34 * u)}px Nunito, sans-serif`;
-        const maxW = w * 0.86;
-        const tw = Math.min(maxW - 56 * u, ctx.measureText(ly.text).width);
-        const bw = tw + 60 * u;
-        const bh = 68 * u;
-        const bx = (w - bw) / 2;
-        const by = h - bh - 34 * u;
-        ctx.fillStyle = 'rgba(9, 14, 26, 0.78)';
-        ctx.strokeStyle = 'rgba(255, 255, 255, 0.25)';
-        ctx.lineWidth = 2.5 * u;
-        ctx.beginPath(); ctx.roundRect(bx, by, bw, bh, 34 * u); ctx.fill(); ctx.stroke();
-        ctx.fillStyle = '#f8fafc';
-        ctx.textAlign = 'center';
-        ctx.textBaseline = 'middle';
-        ctx.fillText(ly.text, w / 2, by + bh / 2, maxW - 40 * u);
-        ctx.restore();
+        Subtitles.draw(ctx, w, h, ly, t, {
+          style: project.subtitleStyle || 'star_bounce',
+          pos: project.subtitlePos || 'bottom',
+          size: project.subtitleSize || 'md',
+          calmMotion: project.calmMotion
+        });
       }
     }
 
@@ -658,6 +654,7 @@
             <option value="iris" ${project.outroTransition === 'iris' ? 'selected' : ''}>Íris Circular (Desenho)</option>
           </select>
         </div>
+        ${buildSubtitleConfigHtml()}
         <div class="insp-group" style="font-size:12px; color:var(--text-muted); line-height:1.5;">
           Clique em qualquer bloco na linha do tempo ou diretamente num personagem no palco para editar movimento, expressão, posição A→B, luz e câmera.
         </div>`;
@@ -669,6 +666,7 @@
         project.outroTransition = e.target.value;
         renderFrame(currentTime, false);
       };
+      bindSubtitleConfigEvents();
       return;
     }
 
@@ -918,13 +916,14 @@
       document.getElementById('camPreZoomIn').onclick = () => { Object.assign(block, { zoomStart: 1.0, zoomEnd: 1.22, panXStart: 0, panXEnd: 0, label: 'Zoom Lento' }); renderTimeline(); renderInspector(); renderFrame(currentTime, false); };
       document.getElementById('camPreZoomOut').onclick = () => { Object.assign(block, { zoomStart: 1.2, zoomEnd: 0.98, panXStart: 0, panXEnd: 0, label: 'Zoom Out' }); renderTimeline(); renderInspector(); renderFrame(currentTime, false); };
     } else if (selected.track === 'lyrics') {
-      titleEl.textContent = '💬 Inspetor: Letra / Marcador';
+      titleEl.textContent = '💬 Inspetor: Letra & Animação';
       body.innerHTML = commonTimingHtml + `
         <div class="insp-group">
           <span class="insp-label">Texto do Verso</span>
           <input id="inLyricTxt" type="text" value="${escapeHtml(block.text || '')}" class="field-input">
-        </div>`;
+        </div>` + buildSubtitleConfigHtml();
       document.getElementById('inLyricTxt').oninput = (e) => { block.text = e.target.value; renderTimeline(); renderFrame(currentTime, false); };
+      bindSubtitleConfigEvents();
     }
 
     const inS = document.getElementById('inStart');
@@ -1187,11 +1186,82 @@
     renderFrame(currentTime, false);
   };
 
+  function syncSubtitleControlsUI() {
+    const b = document.getElementById('btnSubtitles');
+    const sel = document.getElementById('selSubtitleStyle');
+    if (b) {
+      b.classList.toggle('active', Boolean(project.showSubtitles));
+      b.textContent = project.showSubtitles ? '💬 Legenda: Ativa' : '💬 Legenda: Desativada';
+    }
+    if (sel) {
+      sel.value = project.subtitleStyle || 'star_bounce';
+      sel.disabled = !project.showSubtitles;
+    }
+  }
+
+  function buildSubtitleConfigHtml() {
+    const st = project.subtitleStyle || 'star_bounce';
+    const pos = project.subtitlePos || 'bottom';
+    const sz = project.subtitleSize || 'md';
+    const styleOpts = (Subtitles ? Subtitles.STYLES : []).map(s =>
+      `<option value="${s.id}" ${s.id === st ? 'selected' : ''}>${s.label}</option>`
+    ).join('');
+    return `
+      <div class="insp-group">
+        <label class="insp-label" style="cursor:pointer;">
+          <span>Exibir legenda da música no vídeo</span>
+          <input id="inShowSubs" type="checkbox" ${project.showSubtitles ? 'checked' : ''}>
+        </label>
+        <span class="insp-label">Efeito de Animação</span>
+        <select id="inSubStyle" class="field-select">${styleOpts}</select>
+        <div class="grid-2">
+          <label class="insp-label">Posição
+            <select id="inSubPos" class="field-select">
+              <option value="bottom" ${pos === 'bottom' ? 'selected' : ''}>Embaixo</option>
+              <option value="top" ${pos === 'top' ? 'selected' : ''}>Em cima</option>
+            </select>
+          </label>
+          <label class="insp-label">Tamanho
+            <select id="inSubSize" class="field-select">
+              <option value="sm" ${sz === 'sm' ? 'selected' : ''}>Compacto</option>
+              <option value="md" ${sz === 'md' ? 'selected' : ''}>Médio</option>
+              <option value="lg" ${sz === 'lg' ? 'selected' : ''}>Grande</option>
+            </select>
+          </label>
+        </div>
+      </div>`;
+  }
+
+  function bindSubtitleConfigEvents() {
+    const chk = document.getElementById('inShowSubs');
+    const st = document.getElementById('inSubStyle');
+    const pos = document.getElementById('inSubPos');
+    const sz = document.getElementById('inSubSize');
+    if (chk) chk.onchange = () => {
+      project.showSubtitles = chk.checked;
+      syncSubtitleControlsUI();
+      renderFrame(currentTime, false);
+    };
+    if (st) st.onchange = () => {
+      project.subtitleStyle = st.value;
+      syncSubtitleControlsUI();
+      renderFrame(currentTime, false);
+    };
+    if (pos) pos.onchange = () => { project.subtitlePos = pos.value; renderFrame(currentTime, false); };
+    if (sz) sz.onchange = () => { project.subtitleSize = sz.value; renderFrame(currentTime, false); };
+  }
+
   document.getElementById('btnSubtitles').onclick = () => {
     project.showSubtitles = !project.showSubtitles;
-    const b = document.getElementById('btnSubtitles');
-    b.classList.toggle('active', project.showSubtitles);
-    b.textContent = project.showSubtitles ? '💬 Legenda no Vídeo: On' : '💬 Legenda no Vídeo: Off';
+    syncSubtitleControlsUI();
+    renderInspector();
+    renderFrame(currentTime, false);
+  };
+
+  document.getElementById('selSubtitleStyle').onchange = (e) => {
+    project.subtitleStyle = e.target.value;
+    syncSubtitleControlsUI();
+    renderInspector();
     renderFrame(currentTime, false);
   };
 

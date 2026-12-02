@@ -113,7 +113,14 @@
             <span>BPM</span>
             <input id="inpBpm" type="number" min="40" max="200" value="90" class="field-input" style="width: 58px; padding: 2px 5px;">
           </label>
-          <button id="btnSubtitles" type="button" class="btn-tool">💬 Legenda no Vídeo: Off</button>
+          <button id="btnSubtitles" type="button" class="btn-tool active">💬 Legenda: Ativa</button>
+          <select id="selSubtitleStyle" class="field-select" style="width: auto; min-height: 36px;" aria-label="Efeito da legenda">
+            <option value="star_bounce" selected>⭐ Estrelinha Pulando</option>
+            <option value="ball_bounce">🟣 Bolinha Mágica Pulando</option>
+            <option value="word_highlight">🌈 Destaque por Palavra</option>
+            <option value="fill_sweep">✨ Preenchimento Karaokê</option>
+            <option value="simple_pill">💬 Suave (TEA)</option>
+          </select>
           <button id="btnDirectorMode" type="button" class="btn-tool">🎹 Diretor ao Vivo</button>
           <label class="btn-tool" style="gap: 6px;">
             <span>Zoom</span>
@@ -240,6 +247,7 @@
 
   <script src="scenarios-pro.js"></script>
   <script src="actors.js"></script>
+  <script src="subtitles.js"></script>
   <script src="pilot-dorme.js"></script>
   <script src="studio.js"></script>
 </body>
