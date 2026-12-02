@@ -916,7 +916,7 @@
       { id: 'wave',      icon: '👋', name: 'Acenando',          defaultExpr: 4  },
       { id: 'jump',      icon: '🚀', name: 'Pulo de Alegria',   defaultExpr: 11 },
       { id: 'curious',   icon: '🤔', name: 'Curioso',           defaultExpr: 13 },
-      { id: 'sleep',     icon: '😴', name: 'Dormindo',          defaultExpr: 10 },
+      { id: 'sleep',     icon: '😴', name: 'Deitado / Dormindo', defaultExpr: 10 },
       { id: 'sing',      icon: '🎤', name: 'Cantando',          defaultExpr: 12 },
       { id: 'celebrate', icon: '🎉', name: 'Comemorando',       defaultExpr: 9  },
       { id: 'love',      icon: '💖', name: 'Carinho',           defaultExpr: 14 }
@@ -964,7 +964,9 @@
     const VARIATION_KEYS = [
       'pata_dianteira_esquerda_acenando',
       'pata_traseira_esquerda_sentada',
-      'pata_traseira_direita_sentada'
+      'pata_traseira_direita_sentada',
+      'pata_dianteira_esquerda_deitada',
+      'pata_dianteira_direita_deitada'
     ];
     const partImages = {};
     const partVariations = {};
@@ -1843,12 +1845,12 @@
         t.earRRot = -t.earLRot * 0.5;
       } else if (animMode === 'sleep') {
         const br = Math.sin(scaledTime * 1.3);
-        t.rootRot = 4; t.rootY = 18 + br * 2.8 * amp;
-        t.rootScaleX = 1.04 + br * 0.025 * amp; t.rootScaleY = 0.93 - br * 0.025 * amp;
-        t.headRot = -9 + br * 2 * amp;
-        t.legFLRot = -12; t.legFRRot = -12; t.legRLRot = 12; t.legRRRot = 12;
-        t.tailRot = -6 + br * 4 * amp;
-        t.earLRot = 12; t.earRRot = -12; t.shadowScale = 1.15;
+        t.rootRot = 0; t.rootY = 14 + br * 2.4 * amp;
+        t.rootScaleX = 1.02 + br * 0.02 * amp; t.rootScaleY = 0.97 - br * 0.02 * amp;
+        t.headRot = -4 + br * 2 * amp;
+        t.legFLRot = 0; t.legFRRot = 0; t.legRLRot = 0; t.legRRRot = 0;
+        t.tailRot = -4 + br * 4 * amp;
+        t.earLRot = 5 + br * 2 * amp; t.earRRot = -5 - br * 2 * amp; t.shadowScale = 1.15;
       } else if (animMode === 'sing') {
         const beat = Math.sin(beatPhase);
         const sway = Math.sin(beatPhase * 0.5);
@@ -1906,6 +1908,11 @@
         if (slotKey === 'pata_traseira_esquerda') return useVar('pata_traseira_esquerda_sentada');
       } else if (animMode === 'wave') {
         if (slotKey === 'pata_dianteira_esquerda') return useVar('pata_dianteira_esquerda_acenando');
+        if (slotKey === 'pata_traseira_esquerda')  return useVar('pata_traseira_esquerda_sentada');
+        if (slotKey === 'pata_traseira_direita')   return useVar('pata_traseira_direita_sentada');
+      } else if (animMode === 'sleep') {
+        if (slotKey === 'pata_dianteira_esquerda') return useVar('pata_dianteira_esquerda_deitada');
+        if (slotKey === 'pata_dianteira_direita')  return useVar('pata_dianteira_direita_deitada');
         if (slotKey === 'pata_traseira_esquerda')  return useVar('pata_traseira_esquerda_sentada');
         if (slotKey === 'pata_traseira_direita')   return useVar('pata_traseira_direita_sentada');
       }
